@@ -13,7 +13,7 @@ hacer una, se mueve a «Próximas» en `plan.md`.
 - **Origen:** dónde se vio. «Propia» es una idea mía a partir de la revisión del sitio.
 
 Hecho el 2026-12-22 y quitado de la lista: A1 (aptitudes resumidas en la portada), B2 (política de
-contenido), C1 (terminal interactiva), B3 (`security.txt`) y los ajustes de íconos, idiomas, `rel="me"` e imagen social.
+contenido), B3 (`security.txt`) y los ajustes de íconos, idiomas, `rel="me"` e imagen social.
 
 ## Por dónde empezar
 
@@ -229,9 +229,9 @@ Un mensaje en la consola del navegador para quien la abra, y algún comando ocul
 
 ### D6. Página 404 con interacción
 
-Ya simula una terminal: podría aceptar comandos reutilizando la terminal.
+Ya simula una terminal: podría aceptar comandos con una terminal mínima.
 
-- Impacto bajo, esfuerzo bajo (la terminal ya existe), `[autónoma]`. Origen: propia.
+- Impacto bajo, esfuerzo bajo tras una terminal mínima, `[autónoma]`. Origen: propia.
 
 ## E. Técnica, SEO y repositorios
 
@@ -249,6 +249,7 @@ Detectado al revisar el sitio compilado:
 
 ## F. Vistas y no recomendadas
 
+- **Terminal interactiva:** probada y descartada; duplicaba las páginas y el buscador.
 - **Teclado o escena 3D** (nareshkhatri.dev): llamativo, pero pesado y ajeno a tu perfil.
 - **Cursores y chat en vivo entre visitantes:** exigen servidor y moderación.
 - **Música, estado de Discord o Spotify:** no aportan a un perfil de consultoría.

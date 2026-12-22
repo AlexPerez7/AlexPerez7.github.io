@@ -6,7 +6,6 @@ import { getSite } from '../data/site';
 import { getLang, localize, stripLang, langs } from '../i18n';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import CommandPalette from '../components/CommandPalette.astro';
-import Terminal from '../components/Terminal.astro';
 
 interface Props {
   title?: string;
@@ -36,7 +35,6 @@ const t = {
       'La búsqueda (Ctrl K) y el cambio de tema necesitan JavaScript; el resto del sitio funciona sin él.',
     top: 'Volver arriba',
     other: 'Switch to English',
-    terminal: 'Abrir terminal',
     locale: 'es_CL',
   },
   en: {
@@ -49,7 +47,6 @@ const t = {
       'Search (Ctrl K) and the theme switch need JavaScript; the rest of the site works without it.',
     top: 'Back to top',
     other: 'Cambiar a español',
-    terminal: 'Open terminal',
     locale: 'en_US',
   },
 }[lang];
@@ -205,13 +202,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
             {s.label}
           </a>
         ))}
-        <button type="button" class="terminal-open" title={`${t.terminal} (\`)`}>
-          <span aria-hidden="true">~$</span> {t.terminal}
-        </button>
       </div>
     </footer>
-
-    <Terminal />
 
     <button type="button" class="to-top" aria-label={t.top}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -512,26 +504,6 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     padding: 0 0.25rem;
   }
 
-  /* Sin JS no hay terminal */
-  .terminal-open {
-    display: none;
-  }
-  :global(.js) .terminal-open {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    min-height: 44px;
-    padding: 0 0.25rem;
-    border: 0;
-    background: none;
-    color: var(--accent);
-    font: inherit;
-    cursor: pointer;
-  }
-  .terminal-open span {
-    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
-    font-weight: 700;
-  }
   /* Botón "volver arriba": flota abajo a la derecha tras bajar una pantalla */
   .to-top {
     position: fixed;

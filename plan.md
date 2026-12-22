@@ -111,10 +111,11 @@ Ideas inspiradas en las herramientas de getcyber.me, orientadas a PAM e identida
 | 2026-12-22 | Versión en inglés bajo `/en/` (páginas, proyectos, CV imprimible, imágenes sociales, sitemap y `hreflang`) y arreglo del índice de secciones, que no marcaba la sección activa (`rootMargin` en `rem`) | `661f34c` |
 | 2026-12-22 | Contenido actualizado según el CV, PDF descargable en español e inglés (`npm run cv`, sin teléfono) y retirada de Stack Overflow | `ca53262` |
 | 2026-12-22 | Aptitudes resumidas en la portada (completas en «Sobre mí»), CSP, `security.txt`, íconos con monograma, manifiesto, `x-default` e imagen social en inglés | ver historial |
-| 2026-12-22 | Terminal interactiva (pie, búsqueda o tecla `` ` ``), en español e inglés, con autocompletado e historial | ver historial |
 
 ## Descartadas
 
+- Terminal interactiva (2026-12-22): se hizo y se quitó el mismo día; no aportaba nada que no
+  estuviera ya en las páginas o en el buscador.
 - Publicar trabajo interno de empleadores (2026-12-22): queda fuera del sitio y del PDF.
 - Feed RSS de proyectos (2026-10-17): se añadió y se retiró el mismo día. Aporta poco en un
   portafolio y añadía un enlace que no encaja con el resto. Se puede recuperar cuando haya

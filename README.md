@@ -15,8 +15,6 @@ GitHub Pages.
 - **Proyectos** como colección de contenido en Markdown, con filtros por tecnología, portadas
   (generadas o con capturas reales) y navegación anterior/siguiente.
 - **Búsqueda** en una paleta de comandos (`Ctrl+K` / `⌘K` o `/`) que ignora mayúsculas y tildes.
-- **Terminal interactiva** opcional (`help`, `ls`, `cat`, `open`, `cv`…) desde el pie, la búsqueda
-  o la tecla `` ` ``. Los comandos están en `src/scripts/terminal.ts`.
 - **Tema** claro y oscuro con revelado circular, y transiciones entre páginas con la View
   Transitions API.
 - **CV en PDF** descargable desde «Sobre mí», en español e inglés, generado con `npm run cv`

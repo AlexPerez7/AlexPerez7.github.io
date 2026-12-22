@@ -11,7 +11,7 @@ interface Item {
   hint?: string;
   icon: string;
   href?: string;
-  action?: 'theme' | 'terminal';
+  action?: 'theme';
   keywords?: string;
   external?: boolean;
 }
@@ -30,7 +30,6 @@ const t = {
     links: 'Enlaces',
     profile: 'Perfil',
     theme: 'Cambiar tema',
-    terminal: 'Abrir terminal',
     themeHint: 'Claro / oscuro',
     language: 'Switch to English',
     search: 'Buscar',
@@ -53,7 +52,6 @@ const t = {
     links: 'Links',
     profile: 'Profile',
     theme: 'Toggle theme',
-    terminal: 'Open terminal',
     themeHint: 'Light / dark',
     language: 'Cambiar a español',
     search: 'Search',
@@ -119,12 +117,6 @@ const groups: { title: string; items: Item[] }[] = [
         icon: '◐',
         action: 'theme' as const,
         keywords: 'modo oscuro claro dark light',
-      },
-      {
-        label: t.terminal,
-        icon: '›',
-        action: 'terminal' as const,
-        keywords: 'terminal consola comandos shell cli',
       },
       {
         label: t.language,
@@ -283,11 +275,6 @@ const groups: { title: string; items: Item[] }[] = [
     if (option.dataset.action === 'theme') {
       dialog.close();
       document.querySelector<HTMLButtonElement>('.theme-toggle')?.click();
-      return;
-    }
-    if (option.dataset.action === 'terminal') {
-      dialog.close();
-      document.querySelector<HTMLButtonElement>('.terminal-open')?.click();
       return;
     }
     const href = option.dataset.href!;
