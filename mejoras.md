@@ -223,15 +223,15 @@ ligero, que reaccione un poco al cursor.
 
 ### D5. Sorpresas discretas
 
-Un mensaje en la consola del navegador para quien la abra, y algún comando oculto en la terminal.
+Un mensaje en la consola del navegador para quien la abra.
 
 - Impacto bajo, esfuerzo bajo, `[autónoma]`. Origen: [3d-portfolio][nkrepo], [cretu.dev][cretu].
 
 ### D6. Página 404 con interacción
 
-Ya simula una terminal: podría aceptar comandos con una terminal mínima.
+Ya simula una terminal: podría aceptar algunos comandos.
 
-- Impacto bajo, esfuerzo bajo tras una terminal mínima, `[autónoma]`. Origen: propia.
+- Impacto bajo, esfuerzo bajo, `[autónoma]`. Origen: propia.
 
 ## E. Técnica, SEO y repositorios
 
