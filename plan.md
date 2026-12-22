@@ -27,6 +27,9 @@ actualiza al terminarla, igual que `CLAUDE.md`.
 
 ## Próximas
 
+- [ ] Actualizar dependencias para cerrar las 11 vulnerabilidades que reporta `npm audit`
+  (8 moderadas, 2 altas, 1 crítica). Sin `npm audit fix --force`; `satori` requiere un salto de
+  versión y hay que revisar las imágenes Open Graph. `[autónoma]`
 - [ ] Formulario de contacto (Formspree u otro servicio sin backend). `[necesita a Alex]`
   Falta crear la cuenta y pasar el ID del formulario.
 - [ ] Sección de notas técnicas sobre PAM / CyberArk, con su propia colección de contenido,
@@ -44,6 +47,34 @@ actualiza al terminarla, igual que `CLAUDE.md`.
   otros). `[necesita a Alex]`
 - Estadísticas de GitHub (repos, lenguajes) generadas en el build. `[autónoma]`
 - Analítica respetuosa de la privacidad (Plausible, Umami o GoatCounter). `[necesita a Alex]`
+
+- Caso de estudio anonimizado sobre PAM (problema, enfoque y resultado), sin datos de clientes.
+  Visto en getcyber.me. `[necesita a Alex]`
+- Revisar si conviene sacar el repositorio de OneDrive: `node_modules` se sincroniza y puede
+  volver lento el trabajo. `[necesita a Alex]`
+
+### Proyectos posibles de ciberseguridad
+
+Ideas inspiradas en las herramientas de getcyber.me, orientadas a PAM e identidad:
+
+- Autoevaluación de madurez PAM: cuestionario en el navegador, sin enviar datos, con puntaje y
+  recomendaciones.
+- Mapeador de alertas o eventos de acceso privilegiado a técnicas de MITRE ATT&CK.
+- Revisor de cabeceras y configuración de seguridad de un sitio web.
+- Scripts de PowerShell para auditar cuentas privilegiadas, tareas programadas y recursos
+  compartidos en Windows.
+- Laboratorio en Docker con una configuración de accesos deliberadamente insegura para practicar.
+
+## Referencias
+
+- [getcyber.me](https://getcyber.me/) (Dan Duran, consultoría de ciberseguridad): para ideas de
+  contenido y proyectos. Tiene servicios, casos de estudio anonimizados, artículos y una página
+  de [herramientas](https://getcyber.me/tools/) propias de código abierto.
+- [amitchauhan.me](https://amitchauhan.me/) y su código
+  [BUMBAIYA/portfolio-v2](https://github.com/BUMBAIYA/portfolio-v2): para animaciones y diseño.
+  Next.js, Tailwind y Framer Motion; logo animado, temas con variables CSS, capturas distintas
+  para modo claro y oscuro y formulario de contacto. El repositorio no tiene archivo de licencia:
+  usarlo como inspiración y preguntar al autor antes de copiar código o recursos.
 
 ## Hecho
 
