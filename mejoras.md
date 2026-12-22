@@ -19,10 +19,9 @@ contenido), B3 (`security.txt`) y los ajustes de íconos, idiomas, `rel="me"` e 
 
 | #   | Mejora                                                     | Impacto | Esfuerzo | Quién              |
 | --- | ---------------------------------------------------------- | ------- | -------- | ------------------ |
-| 2   | Confirmar permisos de publicación (B1)                     | Alto    | Bajo     | `[necesita a Alex]` |
-| 3   | Capturas y decisiones técnicas en cada proyecto (A2, A3)   | Alto    | Medio    | `[necesita a Alex]` |
-| 4   | Certificaciones con enlace de verificación (A4)            | Alto    | Bajo     | `[necesita a Alex]` |
-| 6   | Primer laboratorio o artículo de PAM (B4)                  | Alto    | Alto     | `[necesita a Alex]` |
+| 1   | Capturas y decisiones técnicas en cada proyecto (A2, A3)   | Alto    | Medio    | `[necesita a Alex]` |
+| 2   | Certificaciones con enlace de verificación (A4)            | Alto    | Bajo     | `[necesita a Alex]` |
+| 3   | Primer laboratorio o artículo de PAM (B4)                  | Alto    | Alto     | `[necesita a Alex]` |
 
 El sitio ya está bien en diseño, velocidad y navegación. Lo que más falta es **evidencia**: ningún
 proyecto tiene imágenes en el texto y casi ninguno explica por qué se tomó cada decisión.
@@ -91,14 +90,6 @@ recluta.
 - Impacto medio, esfuerzo bajo, `[necesita a Alex]`. Origen: [lawaloyinlola.com][lawal].
 
 ## B. Ciberseguridad
-
-### B1. Confirmar permisos de publicación
-
-Las guías son claras: nada de trabajo de un empleador o cliente sin permiso por escrito, aunque esté
-anonimizado. Conviene repasar los textos de los proyectos, las capturas y los repositorios enlazados,
-sobre todo las frases que mencionan uso en empresas.
-
-- Impacto alto, esfuerzo bajo, `[necesita a Alex]`. Origen: [NHIMG][nhimg], [BankInfoSecurity][bis].
 
 ### B4. Sección «Laboratorios»
 
