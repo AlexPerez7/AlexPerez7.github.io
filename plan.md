@@ -40,6 +40,8 @@ actualiza al terminarla, igual que `CLAUDE.md`.
 
 ## Ideas
 
+Investigación con más ideas, priorizadas y con fuentes: [`mejoras.md`](mejoras.md).
+
 - Línea de tiempo visual de certificaciones con fechas y enlaces de verificación (Credly u
   otros). `[necesita a Alex]`
 - Estadísticas de GitHub (repos, lenguajes) generadas en el build. `[autónoma]`
@@ -107,9 +109,11 @@ Ideas inspiradas en las herramientas de getcyber.me, orientadas a PAM e identida
 | 2026-12-22 | Dependencias actualizadas (Astro 7.5, Vite 8.4, satori 0.67): `npm audit` baja de 11 a 4 avisos moderados | `0d62bc2` |
 | 2026-12-22 | Animaciones inspiradas en amitchauhan.me (sin librerías): foco de luz en las tarjetas, avance de lectura, ola del logo, resplandor del hero en movimiento, línea de tiempo que se dibuja y aptitudes en cascada | `c3fbbd6` |
 | 2026-12-22 | Versión en inglés bajo `/en/` (páginas, proyectos, CV imprimible, imágenes sociales, sitemap y `hreflang`) y arreglo del índice de secciones, que no marcaba la sección activa (`rootMargin` en `rem`) | `661f34c` |
+| 2026-12-22 | Contenido actualizado según el CV, PDF descargable en español e inglés (`npm run cv`, sin teléfono) y retirada de Stack Overflow | `ca53262` |
 
 ## Descartadas
 
+- Publicar trabajo interno de empleadores (2026-12-22): queda fuera del sitio y del PDF.
 - Feed RSS de proyectos (2026-10-17): se añadió y se retiró el mismo día. Aporta poco en un
   portafolio y añadía un enlace que no encaja con el resto. Se puede recuperar cuando haya
   notas técnicas o un blog, que es donde el RSS sí tiene sentido.
