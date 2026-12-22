@@ -17,7 +17,8 @@ GitHub Pages.
 - **Búsqueda** en una paleta de comandos (`Ctrl+K` / `⌘K` o `/`) que ignora mayúsculas y tildes.
 - **Tema** claro y oscuro con revelado circular, y transiciones entre páginas con la View
   Transitions API.
-- **CV imprimible** en «Sobre mí», con su propia hoja de estilos de impresión.
+- **CV en PDF** descargable desde «Sobre mí», en español e inglés, generado con `npm run cv`
+  (necesita Edge o Chrome) a partir de `src/data/`. La página también tiene estilos de impresión.
 - **SEO y accesibilidad:** Open Graph con una imagen generada por proyecto, datos estructurados
   (`Person`, `SoftwareSourceCode`, `BreadcrumbList`), sitemap, 404 propia, enlace «saltar al
   contenido» y áreas táctiles de al menos 44 px.

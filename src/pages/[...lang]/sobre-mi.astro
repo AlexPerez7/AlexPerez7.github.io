@@ -11,7 +11,7 @@ export const getStaticPaths = () => langPaths();
 
 const lang = getLang(Astro.url.pathname);
 const site = getSite(lang);
-const { experience, education, certifications, languages } = getCv(lang);
+const { summary, experience, education, certifications, languages } = getCv(lang);
 const t = {
   es: {
     title: 'Sobre mí',
@@ -19,13 +19,10 @@ const t = {
     aside: 'Perfil y contacto',
     photo: 'Foto de',
     cv: 'Descargar CV',
-    intro: `Soy ${site.name}, ${site.title.toLowerCase()} con enfoque en ciberseguridad. Hoy trabajo como ${site.role.toLowerCase()} en ${site.company}`,
-    focus:
-      'Me especializo en proteger accesos privilegiados, mejorar la resiliencia de sistemas críticos y apoyar a las organizaciones en el cumplimiento de normativas de seguridad. He participado en proyectos de hardening, gestión de vulnerabilidades y auditorías, y me gusta documentar procesos y desarrollar automatizaciones que ahorran trabajo.',
     side: 'Fuera del trabajo sigo programando: PWAs que uso a diario, herramientas internas y servidores MCP que conectan la IA con documentación real.',
     experience: 'Experiencia',
     education: 'Formación',
-    certifications: 'Certificaciones',
+    certifications: 'Certificaciones y formación complementaria',
     languages: 'Idiomas',
     native: 'Español (nativo)',
     hobbiesTitle: 'Fuera del código',
@@ -37,19 +34,17 @@ const t = {
     aside: 'Profile and contact',
     photo: 'Photo of',
     cv: 'Download resume',
-    intro: `I'm ${site.name}, a ${site.title.toLowerCase()} focused on cybersecurity. I currently work as a ${site.role.toLowerCase()} at ${site.company}`,
-    focus:
-      'I specialize in protecting privileged access, improving the resilience of critical systems and helping organizations comply with security standards. I have taken part in hardening, vulnerability management and audit projects, and I enjoy documenting processes and building automations that save work.',
     side: 'Outside work I keep coding: PWAs I use daily, internal tools and MCP servers that connect AI with real documentation.',
     experience: 'Experience',
     education: 'Education',
-    certifications: 'Certifications',
+    certifications: 'Certifications and training',
     languages: 'Languages',
     native: 'Spanish (native)',
     hobbiesTitle: 'Beyond code',
     hobbies: ['⚽ Football', '🚴 Cycling', '📖 Thriller and fantasy novels', '🎮 Video games'],
   },
 }[lang];
+const cvFile = `/cv/CV_Alex_Perez_Argomedo${lang === 'en' ? '_EN' : ''}.pdf`;
 
 // Enlaces legibles para el CV impreso: github.com/AlexPerez7, linkedin.com/in/...
 const printLinks = site.social.map(({ href }) => {
@@ -82,12 +77,12 @@ const printLinks = site.social.map(({ href }) => {
         </div>
       </div>
       <div class="p-actions">
-        <button type="button" class="btn print-cv">
+        <a class="btn print-cv" href={cvFile} download>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" />
           </svg>
           {t.cv}
-        </button>
+        </a>
         <CopyEmail email={site.email} />
       </div>
       <ul class="p-links">
@@ -113,10 +108,7 @@ const printLinks = site.social.map(({ href }) => {
         </p>
       </div>
       <p class="lead enter" style="--i: 1">
-        {t.intro}
-      </p>
-      <p class="enter" style="--i: 2">
-        {t.focus}
+        {summary}
       </p>
       <p class="enter" style="--i: 3">
         {t.side}
@@ -196,11 +188,6 @@ const printLinks = site.social.map(({ href }) => {
     </article>
   </div>
 </Base>
-
-<script>
-  // El diálogo de impresión permite "Guardar como PDF" en todos los navegadores
-  document.querySelector('.print-cv')?.addEventListener('click', () => window.print());
-</script>
 
 <style>
   .title-row {

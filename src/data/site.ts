@@ -1,5 +1,47 @@
 import type { Lang } from '../i18n';
 
+// Aptitudes. Las listas que no cambian con el idioma se comparten.
+const pam = [
+  'PAM / CyberArk',
+  'Privilege Cloud',
+  'PAM Self-Hosted',
+  'Digital Vault',
+  'PVWA',
+  'CPM',
+  'PSM / PSMP',
+  'Identity',
+  'EPM',
+  'SIA',
+  'Active Directory',
+  'Microsoft Entra ID',
+  'GPO',
+];
+const development = [
+  'Python',
+  'PowerShell',
+  'JavaScript',
+  'TypeScript',
+  'Bash',
+  'SQL',
+  'Java',
+  'FastAPI',
+  'Flask',
+  'Django',
+  'React',
+  'Next.js',
+  'Tailwind CSS',
+];
+const infrastructure = [
+  'Windows Server',
+  'Linux',
+  'VMware vSphere / ESXi',
+  'Azure',
+  'Docker',
+  'PostgreSQL',
+  'Supabase',
+];
+const ai = ['Claude Code', 'Codex', 'Antigravity', 'OpenCode'];
+
 // Edita estos datos con tu información personal.
 export const site = {
   name: 'Alex Pérez Argomedo',
@@ -26,36 +68,21 @@ export const site = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alexperezargomedo/' },
   ],
   skills: [
+    { group: 'PAM e identidad', items: pam },
     {
-      group: 'Ciberseguridad',
+      group: 'Seguridad',
       items: [
-        'PAM / CyberArk',
-        'EDR',
+        'Kaspersky Next EDR',
         'SIEM',
         'Gestión de vulnerabilidades',
         'Hardening',
+        'Análisis de logs',
         'ISO 27001',
-        'Linux',
       ],
     },
-    {
-      group: 'Desarrollo',
-      items: [
-        'Python',
-        'JavaScript',
-        'TypeScript',
-        'Java',
-        'React',
-        'Next.js',
-        'Django',
-        'Flask',
-        'Tailwind CSS',
-      ],
-    },
-    {
-      group: 'Datos y automatización',
-      items: ['PostgreSQL', 'Supabase', 'PowerShell', 'APIs REST', 'Power BI', 'SAP'],
-    },
+    { group: 'Desarrollo y automatización', items: [...development, 'APIs REST'] },
+    { group: 'Infraestructura y datos', items: [...infrastructure, 'Power BI', 'SAP'] },
+    { group: 'Herramientas de IA', items: ai },
   ],
 };
 
@@ -72,23 +99,21 @@ const en: Partial<typeof site> = {
     'Web Developer',
   ],
   skills: [
+    { group: 'PAM and identity', items: pam },
     {
-      group: 'Cybersecurity',
+      group: 'Security',
       items: [
-        'PAM / CyberArk',
-        'EDR',
+        'Kaspersky Next EDR',
         'SIEM',
         'Vulnerability management',
         'Hardening',
+        'Log analysis',
         'ISO 27001',
-        'Linux',
       ],
     },
-    { group: 'Development', items: site.skills[1].items },
-    {
-      group: 'Data and automation',
-      items: ['PostgreSQL', 'Supabase', 'PowerShell', 'REST APIs', 'Power BI', 'SAP'],
-    },
+    { group: 'Development and automation', items: [...development, 'REST APIs'] },
+    { group: 'Infrastructure and data', items: [...infrastructure, 'Power BI', 'SAP'] },
+    { group: 'AI tools', items: ai },
   ],
 };
 
