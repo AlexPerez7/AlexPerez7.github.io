@@ -22,6 +22,7 @@ const t = {
     side: 'Fuera del trabajo sigo programando: PWAs que uso a diario, herramientas internas y servidores MCP que conectan la IA con documentación real.',
     experience: 'Experiencia',
     education: 'Formación',
+    skills: 'Aptitudes',
     certifications: 'Certificaciones y formación complementaria',
     languages: 'Idiomas',
     native: 'Español (nativo)',
@@ -37,6 +38,7 @@ const t = {
     side: 'Outside work I keep coding: PWAs I use daily, internal tools and MCP servers that connect AI with real documentation.',
     experience: 'Experience',
     education: 'Education',
+    skills: 'Skills',
     certifications: 'Certifications and training',
     languages: 'Languages',
     native: 'Spanish (native)',
@@ -88,7 +90,7 @@ const printLinks = site.social.map(({ href }) => {
       <ul class="p-links">
         {site.social.map((s) => (
           <li>
-            <a href={s.href} target="_blank" rel="noopener">
+            <a href={s.href} target="_blank" rel="me noopener">
               {s.label} <span aria-hidden="true">↗</span>
             </a>
           </li>
@@ -158,6 +160,15 @@ const printLinks = site.social.map(({ href }) => {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section class="reveal" id="aptitudes">
+        <h2>{t.skills}</h2>
+        {site.skills.map(({ group, items }) => (
+          <p>
+            <strong>{group}:</strong> {items.join(', ')}.
+          </p>
+        ))}
       </section>
 
       <section class="reveal">

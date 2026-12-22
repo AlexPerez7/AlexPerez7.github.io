@@ -43,6 +43,7 @@ const infrastructure = [
 const ai = ['Claude Code', 'Codex', 'Antigravity', 'OpenCode'];
 
 // Edita estos datos con tu información personal.
+// En cada grupo de aptitudes, `top` es lo que se ve en la portada (vacío: el grupo no aparece)
 export const site = {
   name: 'Alex Pérez Argomedo',
   shortName: 'Alex Pérez',
@@ -68,9 +69,20 @@ export const site = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alexperezargomedo/' },
   ],
   skills: [
-    { group: 'PAM e identidad', items: pam },
+    {
+      group: 'PAM e identidad',
+      top: [
+        'PAM / CyberArk',
+        'Privilege Cloud',
+        'PAM Self-Hosted',
+        'Active Directory',
+        'Microsoft Entra ID',
+      ],
+      items: pam,
+    },
     {
       group: 'Seguridad',
+      top: ['Kaspersky Next EDR', 'SIEM', 'Gestión de vulnerabilidades', 'Hardening', 'ISO 27001'],
       items: [
         'Kaspersky Next EDR',
         'SIEM',
@@ -80,9 +92,17 @@ export const site = {
         'ISO 27001',
       ],
     },
-    { group: 'Desarrollo y automatización', items: [...development, 'APIs REST'] },
-    { group: 'Infraestructura y datos', items: [...infrastructure, 'Power BI', 'SAP'] },
-    { group: 'Herramientas de IA', items: ai },
+    {
+      group: 'Desarrollo y automatización',
+      top: ['Python', 'PowerShell', 'TypeScript', 'React', 'FastAPI'],
+      items: [...development, 'APIs REST'],
+    },
+    {
+      group: 'Infraestructura y datos',
+      top: ['Windows Server', 'Linux', 'Azure', 'Docker', 'PostgreSQL'],
+      items: [...infrastructure, 'Power BI', 'SAP'],
+    },
+    { group: 'Herramientas de IA', top: [], items: ai },
   ],
 };
 
@@ -99,9 +119,20 @@ const en: Partial<typeof site> = {
     'Web Developer',
   ],
   skills: [
-    { group: 'PAM and identity', items: pam },
+    {
+      group: 'PAM and identity',
+      top: [
+        'PAM / CyberArk',
+        'Privilege Cloud',
+        'PAM Self-Hosted',
+        'Active Directory',
+        'Microsoft Entra ID',
+      ],
+      items: pam,
+    },
     {
       group: 'Security',
+      top: ['Kaspersky Next EDR', 'SIEM', 'Vulnerability management', 'Hardening', 'ISO 27001'],
       items: [
         'Kaspersky Next EDR',
         'SIEM',
@@ -111,9 +142,22 @@ const en: Partial<typeof site> = {
         'ISO 27001',
       ],
     },
-    { group: 'Development and automation', items: [...development, 'REST APIs'] },
-    { group: 'Infrastructure and data', items: [...infrastructure, 'Power BI', 'SAP'] },
-    { group: 'AI tools', items: ai },
+    {
+      group: 'Development and automation',
+      top: ['Python', 'PowerShell', 'TypeScript', 'React', 'FastAPI'],
+      items: [...development, 'REST APIs'],
+    },
+    {
+      group: 'Infrastructure and data',
+      top: ['Windows Server', 'Linux', 'Azure', 'Docker', 'PostgreSQL'],
+      items: [...infrastructure, 'Power BI', 'SAP'],
+    },
+    {
+      group: 'AI tools',
+      /** Lo que se ve en la portada */
+      top: [],
+      items: ai,
+    },
   ],
 };
 

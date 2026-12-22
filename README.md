@@ -22,6 +22,9 @@ GitHub Pages.
 - **SEO y accesibilidad:** Open Graph con una imagen generada por proyecto, datos estructurados
   (`Person`, `SoftwareSourceCode`, `BreadcrumbList`), sitemap, 404 propia, enlace «saltar al
   contenido» y áreas táctiles de al menos 44 px.
+- **Seguridad:** política de contenido (CSP) generada en el build y `security.txt`. Los scripts
+  inline van en `src/scripts/inline/` para que su hash se calcule solo; un `<script is:inline>`
+  escrito directo en un componente quedaría bloqueado.
 - **Rendimiento:** imágenes optimizadas en el build y sin JavaScript de framework.
 
 Las animaciones respetan `prefers-reduced-motion`, con una excepción deliberada: el tecleo del

@@ -1,4 +1,6 @@
 ---
+import themeScript from '../scripts/inline/theme.js?raw';
+import { inline } from '../scripts/inline';
 import '../styles/global.css';
 import { getSite } from '../data/site';
 import { getLang, localize, stripLang, langs } from '../i18n';
@@ -53,7 +55,7 @@ const otherLang = lang === 'es' ? 'en' : 'es';
 const {
   title,
   description = site.tagline,
-  image = '/og.png',
+  image = lang === 'en' ? '/og-en.png' : '/og.png',
   imageAlt = `${site.name}, ${site.role}`,
   keywords,
   type = 'website',
@@ -96,19 +98,26 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf9" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0a09" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {keywords && <meta name="keywords" content={keywords} />}
     <link rel="sitemap" href="/sitemap.xml" />
     {!noindex &&
-      langs.map((l) => (
-        <link rel="alternate" hreflang={l} href={new URL(localize(l, path), Astro.site)} />
+      [...langs, 'x-default' as const].map((l) => (
+        <link
+          rel="alternate"
+          hreflang={l}
+          href={new URL(localize(l === 'x-default' ? 'es' : l, path), Astro.site)}
+        />
       ))}
 
     <meta property="og:type" content={type} />
     <meta property="og:locale" content={t.locale} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_CL'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -122,21 +131,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta name="twitter:image:alt" content={imageAlt} />
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-    <script is:inline>
-      // Antes de pintar: marca que hay JS y aplica el tema guardado o el del sistema.
-      (() => {
-        const root = document.documentElement;
-        root.classList.add('js');
-        let theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch {}
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        root.dataset.theme = theme;
-      })();
-    </script>
+    <script is:inline set:html={inline(themeScript)} />
     <slot name="head" />
   </head>
   <body>
@@ -203,7 +198,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </p>
       <div>
         {site.social.map((s) => (
-          <a href={s.href} target="_blank" rel="noopener">
+          <a href={s.href} target="_blank" rel="me noopener">
             {s.label}
           </a>
         ))}

@@ -25,6 +25,7 @@ const t = {
     featured: 'Proyectos destacados',
     all: 'Ver todos →',
     skills: 'Aptitudes',
+    allSkills: 'Ver todas →',
     talk: '¿Conversamos?',
     pitch:
       'Si buscas apoyo en gestión de accesos privilegiados, hardening o una herramienta que automatice tu trabajo, escríbeme.',
@@ -38,6 +39,7 @@ const t = {
     featured: 'Featured projects',
     all: 'See all →',
     skills: 'Skills',
+    allSkills: 'See all →',
     talk: "Let's talk",
     pitch:
       'If you need help with privileged access management, hardening or a tool that automates your work, get in touch.',
@@ -97,20 +99,25 @@ const filters = await getFilterTags(lang);
   </section>
 
   <section>
-    <h2 class="reveal">{t.skills}</h2>
+    <div class="section-head reveal">
+      <h2>{t.skills}</h2>
+      <a href={localize(lang, '/sobre-mi/#aptitudes')}>{t.allSkills}</a>
+    </div>
     <div class="skill-groups">
-      {site.skills.map(({ group, items }, i) => (
-        <div class="reveal" style={`--i: ${i}`}>
-          <h3>{group}</h3>
-          <ul class="skills">
-            {items.map((skill, n) => (
-              <li style={`--n: ${n}`}>
-                <Tag name={skill} href={tagHref(filters, skill, lang)} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      {site.skills
+        .filter(({ top }) => top.length)
+        .map(({ group, top }, i) => (
+          <div class="reveal" style={`--i: ${i}`}>
+            <h3>{group}</h3>
+            <ul class="skills">
+              {top.map((skill, n) => (
+                <li style={`--n: ${n}`}>
+                  <Tag name={skill} href={tagHref(filters, skill, lang)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
     </div>
   </section>
 
@@ -279,7 +286,7 @@ const filters = await getFilterTags(lang);
   }
   .skill-groups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 1.5rem;
   }
   .skill-groups h3 {

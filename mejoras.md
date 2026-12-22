@@ -12,29 +12,22 @@ hacer una, se mueve a «Próximas» en `plan.md`.
   decisión.
 - **Origen:** dónde se vio. «Propia» es una idea mía a partir de la revisión del sitio.
 
+Hecho el 2026-12-22 y quitado de la lista: A1 (aptitudes resumidas en la portada), B2 (política de
+contenido), B3 (`security.txt`) y los ajustes de íconos, idiomas, `rel="me"` e imagen social.
+
 ## Por dónde empezar
 
 | #   | Mejora                                                     | Impacto | Esfuerzo | Quién              |
 | --- | ---------------------------------------------------------- | ------- | -------- | ------------------ |
-| 1   | Recortar las aptitudes de la portada (A1)                  | Alto    | Bajo     | `[autónoma]`       |
 | 2   | Confirmar permisos de publicación (B1)                     | Alto    | Bajo     | `[necesita a Alex]` |
 | 3   | Capturas y decisiones técnicas en cada proyecto (A2, A3)   | Alto    | Medio    | `[necesita a Alex]` |
 | 4   | Certificaciones con enlace de verificación (A4)            | Alto    | Bajo     | `[necesita a Alex]` |
-| 5   | Política de seguridad de contenido y `security.txt` (B2, B3) | Medio | Medio    | `[autónoma]`       |
 | 6   | Primer laboratorio o artículo de PAM (B4)                  | Alto    | Alto     | `[necesita a Alex]` |
 
 El sitio ya está bien en diseño, velocidad y navegación. Lo que más falta es **evidencia**: ningún
 proyecto tiene imágenes en el texto y casi ninguno explica por qué se tomó cada decisión.
 
 ## A. Contenido
-
-### A1. Recortar las aptitudes de la portada
-
-Al pasar el CV al sitio, la portada quedó con unas 50 etiquetas. Una guía recomienda mostrar cuatro o
-cinco tecnologías principales, no treinta. Propuesta: en la portada, 5 o 6 por grupo con lo que mejor
-te representa; la lista completa queda en «Sobre mí» y en el PDF.
-
-- Impacto alto, esfuerzo bajo, `[autónoma]`. Origen: [dev.to][devto].
 
 ### A2. Estructura fija de caso de estudio por proyecto
 
@@ -106,26 +99,6 @@ anonimizado. Conviene repasar los textos de los proyectos, las capturas y los re
 sobre todo las frases que mencionan uso en empresas.
 
 - Impacto alto, esfuerzo bajo, `[necesita a Alex]`. Origen: [NHIMG][nhimg], [BankInfoSecurity][bis].
-
-### B2. Política de seguridad de contenido (CSP)
-
-Que el sitio de un consultor de seguridad tenga CSP es un detalle que sus colegas revisan. GitHub
-Pages no permite cabeceras propias, pero Astro genera la etiqueta `<meta>` con `security.csp`
-(estable desde la versión 6; el sitio usa la 7).
-
-- Hay que resolver tres scripts `is:inline` y los atributos `style` del HTML (unos 76 en la portada).
-- Por etiqueta no funcionan `frame-ancestors` ni los reportes: no protege contra incrustar el sitio
-  en un marco.
-- Solo se prueba con `build` y `preview`, no con `dev`.
-- Impacto medio, esfuerzo medio, `[autónoma]`. Origen: documentación de Astro y
-  [discusión en GitHub][ghcsp].
-
-### B3. `security.txt`
-
-Un archivo en `/.well-known/security.txt` con los campos obligatorios `Contact` y `Expires`
-(RFC 9116). Hay que renovar la fecha de vencimiento; se puede generar en cada compilación.
-
-- Impacto medio, esfuerzo bajo, `[autónoma]`. Origen: [securitytxt.org][sectxt].
 
 ### B4. Sección «Laboratorios»
 
@@ -281,11 +254,6 @@ Ya simula una terminal: podría aceptar comandos reutilizando C1.
 
 Detectado al revisar el sitio compilado:
 
-- [ ] Falta `apple-touch-icon` y manifiesto web: al guardarlo en el teléfono no hay ícono propio.
-      `[autónoma]`
-- [ ] Falta `hreflang="x-default"` y `og:locale:alternate` en la versión bilingüe. `[autónoma]`
-- [ ] Falta `rel="me"` en los enlaces a tus perfiles. `[autónoma]`
-- [ ] La imagen social por defecto (`og.png`) está solo en español. `[autónoma]`
 - [ ] El repositorio no tiene archivo de licencia. Conviene separar código (MIT, por ejemplo) y
       contenido personal, con derechos reservados. `[necesita a Alex]`
 - [ ] Gastify, ListiApp, Shelf Life e idiradocs-mcp no tienen licencia ni temas (*topics*) en GitHub.
