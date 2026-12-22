@@ -1,15 +1,18 @@
 ---
 // Etiqueta de tecnología: si hay proyectos con ella, enlaza al listado filtrado.
+import { getLang } from '../i18n';
+
 interface Props {
   name: string;
   href?: string;
 }
 
 const { name, href } = Astro.props;
+const label = getLang(Astro.url.pathname) === 'en' ? 'See projects using' : 'Ver proyectos con';
 ---
 
 {href ? (
-  <a class="tag tag-link" href={href} title={`Ver proyectos con ${name}`}>
+  <a class="tag tag-link" href={href} title={`${label} ${name}`}>
     {name}
   </a>
 ) : (

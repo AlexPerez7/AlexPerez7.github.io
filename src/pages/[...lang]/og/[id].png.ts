@@ -1,17 +1,25 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
-import { site } from '../../data/site';
+import { site } from '../../../data/site';
+import { getProjects, type Project } from '../../../lib/projects';
+import { langPaths } from '../../../i18n';
 
 // Imagen para redes sociales (1200×630) de cada proyecto, generada en el build
 // con su color, título, descripción y tecnologías.
 
 export const getStaticPaths = (async () => {
-  const projects = await getCollection('proyectos');
-  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+  const paths = langPaths().map(async ({ params }) => {
+    const lang = params.lang ?? 'es';
+    const projects = await getProjects(lang);
+    return projects.map((project) => ({
+      params: { ...params, id: project.id },
+      props: { project, folder: lang === 'en' ? 'projects/' : 'proyectos/' },
+    }));
+  });
+  return (await Promise.all(paths)).flat();
 }) satisfies GetStaticPaths;
 
 const require = createRequire(import.meta.url);
@@ -31,7 +39,7 @@ const h = (type: string, style: Record<string, unknown>, ...children: (Node | st
 });
 
 export const GET: APIRoute = async ({ props }) => {
-  const { title, description, tags, color } = (props.project as CollectionEntry<'proyectos'>).data;
+  const { title, description, tags, color } = (props.project as Project).data;
   const [inter400, inter800, mono700] = await fontsPromise;
 
   const tree = h(
@@ -59,7 +67,7 @@ export const GET: APIRoute = async ({ props }) => {
         fontWeight: 700,
       },
       h('span', { color }, '~$'),
-      h('span', { color: '#d6d3d1' }, 'proyectos/'),
+      h('span', { color: '#d6d3d1' }, props.folder as string),
     ),
     h(
       'div',

@@ -20,4 +20,10 @@ const proyectos = defineCollection({
     }),
 });
 
-export const collections = { proyectos };
+// Traducciones: mismo nombre de archivo que el original, solo lo que cambia con el idioma
+const proyectosEn = defineCollection({
+  loader: glob({ base: './src/content/proyectos-en', pattern: '**/*.md' }),
+  schema: z.object({ title: z.string(), description: z.string() }),
+});
+
+export const collections = { proyectos, proyectosEn };

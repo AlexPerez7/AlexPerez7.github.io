@@ -1,29 +1,63 @@
 ---
-import { getCollection, render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import ProjectCover from '../../components/ProjectCover.astro';
-import Tag from '../../components/Tag.astro';
-import ShareButton from '../../components/ShareButton.astro';
-import { getFilterTags, tagHref } from '../../lib/tags';
-import { site } from '../../data/site';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ProjectCover from '../../../components/ProjectCover.astro';
+import Tag from '../../../components/Tag.astro';
+import ShareButton from '../../../components/ShareButton.astro';
+import { getFilterTags, tagHref } from '../../../lib/tags';
+import { getSite } from '../../../data/site';
+import { getProjects } from '../../../lib/projects';
+import { getLang, localize, langPaths } from '../../../i18n';
 
 export async function getStaticPaths() {
-  const projects = (await getCollection('proyectos')).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
-  // Mismo orden que el listado: "anterior" es el más reciente, "siguiente" el más antiguo
-  return projects.map((project, i) => ({
-    params: { id: project.id },
-    props: { project, prev: projects[i - 1], next: projects[i + 1] },
-  }));
+  const paths = langPaths().map(async ({ params }) => {
+    const projects = await getProjects(params.lang ?? 'es');
+    // Mismo orden que el listado: "anterior" es el más reciente, "siguiente" el más antiguo
+    return projects.map((project, i) => ({
+      params: { ...params, id: project.id },
+      props: { project, prev: projects[i - 1], next: projects[i + 1] },
+    }));
+  });
+  return (await Promise.all(paths)).flat();
 }
 
 const { project, prev, next } = Astro.props;
 const { title, description, date, tags, repo, demo } = project.data;
-const { Content, headings } = await render(project);
-const longDate = date.toLocaleDateString('es-CL', { year: 'numeric', month: 'long' });
+const lang = getLang(Astro.url.pathname);
+const site = getSite(lang);
+const t = {
+  es: {
+    home: 'Inicio',
+    projects: 'Proyectos',
+    facts: 'Datos del proyecto',
+    date: 'Fecha',
+    demo: 'Ver demo',
+    code: 'Código',
+    toc: 'Contenido',
+    more: 'Más proyectos',
+    prev: '← Anterior',
+    next: 'Siguiente →',
+    locale: 'es-CL',
+  },
+  en: {
+    home: 'Home',
+    projects: 'Projects',
+    facts: 'Project details',
+    date: 'Date',
+    demo: 'Live demo',
+    code: 'Code',
+    toc: 'Contents',
+    more: 'More projects',
+    prev: '← Previous',
+    next: 'Next →',
+    locale: 'en-US',
+  },
+}[lang];
+const { Content, headings } = await render(project.entry);
+const longDate = date.toLocaleDateString(t.locale, { year: 'numeric', month: 'long' });
 const formattedDate = longDate.charAt(0).toUpperCase() + longDate.slice(1);
-const filters = await getFilterTags();
+const filters = await getFilterTags(lang);
+const ogImage = localize(lang, `/og/${project.id}.png`);
 
 // Índice de secciones a partir de los encabezados del Markdown (## y ###)
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
@@ -38,8 +72,8 @@ const projectSchema = {
   description,
   datePublished: date.toISOString().slice(0, 10),
   url: canonical,
-  image: new URL(`/og/${project.id}.png`, Astro.site).href,
-  inLanguage: 'es',
+  image: new URL(ogImage, Astro.site).href,
+  inLanguage: lang,
   keywords: tags.join(', '),
   author: { '@type': 'Person', name: site.name, url: Astro.site?.href },
   isPartOf: { '@type': 'WebSite', name: site.name, url: Astro.site?.href },
@@ -51,12 +85,17 @@ const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', Astro.site).href },
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: t.home,
+      item: new URL(localize(lang, '/'), Astro.site).href,
+    },
     {
       '@type': 'ListItem',
       position: 2,
-      name: 'Proyectos',
-      item: new URL('/proyectos/', Astro.site).href,
+      name: t.projects,
+      item: new URL(localize(lang, '/proyectos/'), Astro.site).href,
     },
     { '@type': 'ListItem', position: 3, name: title, item: canonical },
   ],
@@ -67,7 +106,7 @@ const breadcrumbSchema = {
   title={title}
   description={description}
   type="article"
-  image={`/og/${project.id}.png`}
+  image={ogImage}
   imageAlt={`${title} · ${site.name}`}
   keywords={tags.join(', ')}
 >
@@ -75,8 +114,8 @@ const breadcrumbSchema = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   <article>
     <header class="head">
-      <a href="/proyectos/" class="back">
-        ← Proyectos
+      <a href={localize(lang, '/proyectos/')} class="back">
+        ← {t.projects}
       </a>
       <ProjectCover project={project} variant="banner" />
       <h1 style={`view-transition-name: project-${project.id}`}>{title}</h1>
@@ -86,9 +125,9 @@ const breadcrumbSchema = {
     </header>
 
     <!-- Escritorio: panel lateral fijo. Móvil: fecha, stack y enlaces bajo la descripción -->
-    <aside class="facts enter" style="--i: 2" aria-label="Datos del proyecto">
+    <aside class="facts enter" style="--i: 2" aria-label={t.facts}>
       <div class="fact">
-        <p class="label">Fecha</p>
+        <p class="label">{t.date}</p>
         <p class="date">{formattedDate}</p>
       </div>
       <div class="fact">
@@ -96,7 +135,7 @@ const breadcrumbSchema = {
         <ul class="tags">
           {tags.map((tag) => (
             <li>
-              <Tag name={tag} href={tagHref(filters, tag)} />
+              <Tag name={tag} href={tagHref(filters, tag, lang)} />
             </li>
           ))}
         </ul>
@@ -104,12 +143,12 @@ const breadcrumbSchema = {
       <div class="links">
         {demo && (
           <a class="btn" href={demo} target="_blank" rel="noopener">
-            Ver demo
+            {t.demo}
           </a>
         )}
         {repo && (
           <a class="btn secondary" href={repo} target="_blank" rel="noopener">
-            Código
+            {t.code}
           </a>
         )}
         <ShareButton url={canonical} title={title} />
@@ -118,7 +157,7 @@ const breadcrumbSchema = {
       {toc.length > 0 && (
         <nav class="toc" aria-labelledby="toc-title">
           <p class="label toc-title" id="toc-title">
-            Contenido
+            {t.toc}
           </p>
           <ul>
             {toc.map((h) => (
@@ -136,16 +175,16 @@ const breadcrumbSchema = {
     </div>
 
     {(prev || next) && (
-      <nav class="pager" aria-label="Más proyectos">
+      <nav class="pager" aria-label={t.more}>
         {prev && (
-          <a href={`/proyectos/${prev.id}/`} rel="prev">
-            <span class="dir">← Anterior</span>
+          <a href={localize(lang, `/proyectos/${prev.id}/`)} rel="prev">
+            <span class="dir">{t.prev}</span>
             <span class="name">{prev.data.title}</span>
           </a>
         )}
         {next && (
-          <a href={`/proyectos/${next.id}/`} rel="next" class="next">
-            <span class="dir">Siguiente →</span>
+          <a href={localize(lang, `/proyectos/${next.id}/`)} rel="next" class="next">
+            <span class="dir">{t.next}</span>
             <span class="name">{next.data.title}</span>
           </a>
         )}
@@ -177,7 +216,7 @@ const breadcrumbSchema = {
           if (entry.isIntersecting) setCurrent(targets.get(entry.target) ?? null);
         }
       },
-      { rootMargin: '-5.5rem 0px -72% 0px' },
+      { rootMargin: '-88px 0px -72% 0px' },
     );
     for (const heading of targets.keys()) observer.observe(heading);
   }

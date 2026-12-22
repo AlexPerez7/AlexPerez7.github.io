@@ -1,3 +1,5 @@
+import type { Lang } from '../i18n';
+
 // Edita estos datos con tu información personal.
 export const site = {
   name: 'Alex Pérez Argomedo',
@@ -57,3 +59,38 @@ export const site = {
     },
   ],
 };
+
+// Versión en inglés de los textos de arriba
+const en: Partial<typeof site> = {
+  role: 'Cybersecurity Consultant',
+  title: 'Computer Engineer',
+  tagline:
+    'I protect privileged access and critical systems, and build automations, web apps and PWAs that make work more efficient.',
+  roles: [
+    'Cybersecurity Consultant',
+    'Computer Engineer',
+    'PAM / CyberArk Specialist',
+    'Web Developer',
+  ],
+  skills: [
+    {
+      group: 'Cybersecurity',
+      items: [
+        'PAM / CyberArk',
+        'EDR',
+        'SIEM',
+        'Vulnerability management',
+        'Hardening',
+        'ISO 27001',
+        'Linux',
+      ],
+    },
+    { group: 'Development', items: site.skills[1].items },
+    {
+      group: 'Data and automation',
+      items: ['PostgreSQL', 'Supabase', 'PowerShell', 'REST APIs', 'Power BI', 'SAP'],
+    },
+  ],
+};
+
+export const getSite = (lang: Lang): typeof site => (lang === 'en' ? { ...site, ...en } : site);

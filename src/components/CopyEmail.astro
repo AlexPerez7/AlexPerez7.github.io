@@ -1,15 +1,26 @@
 ---
 // Botón que copia el email al portapapeles, con confirmación animada.
 // Si el portapapeles no está disponible, abre el cliente de correo.
+import { getLang } from '../i18n';
+
 interface Props {
   email: string;
   class?: string;
 }
 
 const { email, class: className } = Astro.props;
+const t = {
+  es: { copy: 'Copiar email', done: '¡Copiado!', live: `Email ${email} copiado al portapapeles` },
+  en: { copy: 'Copy email', done: 'Copied!', live: `Email ${email} copied to clipboard` },
+}[getLang(Astro.url.pathname)];
 ---
 
-<button type="button" class:list={['btn', 'secondary', 'copy-email', className]} data-email={email}>
+<button
+  type="button"
+  class:list={['btn', 'secondary', 'copy-email', className]}
+  data-email={email}
+  data-live={t.live}
+>
   <span class="icons" aria-hidden="true">
     <svg class="icon copy" viewBox="0 0 24 24">
       <rect x="9" y="9" width="11" height="11" rx="2" />
@@ -20,9 +31,9 @@ const { email, class: className } = Astro.props;
     </svg>
   </span>
   <span class="labels">
-    <span class="label idle">Copiar email</span>
+    <span class="label idle">{t.copy}</span>
     <span class="label done" aria-hidden="true">
-      ¡Copiado!
+      {t.done}
     </span>
   </span>
   <span class="sr-only" aria-live="polite"></span>
@@ -41,7 +52,7 @@ const { email, class: className } = Astro.props;
         return;
       }
       button.dataset.copied = '';
-      live.textContent = `Email ${email} copiado al portapapeles`;
+      live.textContent = button.dataset.live!;
       clearTimeout(timer);
       timer = setTimeout(() => {
         delete button.dataset.copied;

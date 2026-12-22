@@ -1,6 +1,8 @@
 ---
 // Botón para compartir el proyecto. En móvil usa la hoja nativa (navigator.share);
 // si no está disponible, copia el enlace al portapapeles.
+import { getLang } from '../i18n';
+
 interface Props {
   url: string;
   title: string;
@@ -8,6 +10,10 @@ interface Props {
 }
 
 const { url, title, class: className } = Astro.props;
+const t = {
+  es: { share: 'Compartir', done: '¡Enlace copiado!', live: 'Enlace copiado al portapapeles' },
+  en: { share: 'Share', done: 'Link copied!', live: 'Link copied to clipboard' },
+}[getLang(Astro.url.pathname)];
 ---
 
 <button
@@ -15,6 +21,7 @@ const { url, title, class: className } = Astro.props;
   class:list={['btn', 'secondary', 'share', className]}
   data-url={url}
   data-title={title}
+  data-live={t.live}
 >
   <span class="icons" aria-hidden="true">
     <svg class="icon share-icon" viewBox="0 0 24 24">
@@ -28,9 +35,9 @@ const { url, title, class: className } = Astro.props;
     </svg>
   </span>
   <span class="labels">
-    <span class="label idle">Compartir</span>
+    <span class="label idle">{t.share}</span>
     <span class="label done" aria-hidden="true">
-      ¡Enlace copiado!
+      {t.done}
     </span>
   </span>
   <span class="sr-only" aria-live="polite"></span>
@@ -59,7 +66,7 @@ const { url, title, class: className } = Astro.props;
         return;
       }
       button.dataset.copied = '';
-      live.textContent = 'Enlace copiado al portapapeles';
+      live.textContent = button.dataset.live!;
       clearTimeout(timer);
       timer = setTimeout(() => {
         delete button.dataset.copied;

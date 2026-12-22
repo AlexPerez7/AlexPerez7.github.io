@@ -1,8 +1,9 @@
 ---
 // Paleta de búsqueda: Ctrl+K / ⌘K o "/" para saltar a cualquier página, proyecto o perfil.
 // El índice se arma al compilar; el filtrado ocurre en el navegador.
-import { getCollection } from 'astro:content';
-import { site } from '../data/site';
+import { getSite } from '../data/site';
+import { getLang, localize, stripLang } from '../i18n';
+import { getProjects } from '../lib/projects';
 import { getFilterTags, tagHref } from '../lib/tags';
 
 interface Item {
@@ -15,64 +16,116 @@ interface Item {
   external?: boolean;
 }
 
-const projects = (await getCollection('proyectos')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-const filters = await getFilterTags();
+const lang = getLang(Astro.url.pathname);
+const site = getSite(lang);
+const t = {
+  es: {
+    pages: 'Páginas',
+    home: 'Inicio',
+    projects: 'Proyectos',
+    about: 'Sobre mí',
+    aboutWords: 'cv experiencia formación certificaciones contacto',
+    skills: 'Aptitudes',
+    skillWords: 'aptitud habilidad tecnología',
+    links: 'Enlaces',
+    profile: 'Perfil',
+    theme: 'Cambiar tema',
+    themeHint: 'Claro / oscuro',
+    language: 'Switch to English',
+    search: 'Buscar',
+    dialog: 'Buscar en el sitio',
+    input: 'Buscar páginas y proyectos',
+    results: 'Resultados',
+    empty: 'Sin resultados.',
+    move: 'moverse',
+    open: 'abrir',
+    toggle: 'abrir o cerrar',
+  },
+  en: {
+    pages: 'Pages',
+    home: 'Home',
+    projects: 'Projects',
+    about: 'About',
+    aboutWords: 'resume cv experience education certifications contact',
+    skills: 'Skills',
+    skillWords: 'skill technology',
+    links: 'Links',
+    profile: 'Profile',
+    theme: 'Toggle theme',
+    themeHint: 'Light / dark',
+    language: 'Cambiar a español',
+    search: 'Search',
+    dialog: 'Search the site',
+    input: 'Search pages and projects',
+    results: 'Results',
+    empty: 'No results.',
+    move: 'move',
+    open: 'open',
+    toggle: 'open or close',
+  },
+}[lang];
+
+const projects = await getProjects(lang);
+const filters = await getFilterTags(lang);
+const to = (path: string) => localize(lang, path);
 
 const groups: { title: string; items: Item[] }[] = [
   {
-    title: 'Páginas',
+    title: t.pages,
     items: [
-      { label: 'Inicio', icon: '⌂', href: '/', keywords: 'home portada' },
-      { label: 'Proyectos', icon: '▦', href: '/proyectos/', keywords: 'portafolio trabajos' },
-      {
-        label: 'Sobre mí',
-        icon: '☺',
-        href: '/sobre-mi/',
-        keywords: 'cv experiencia formación certificaciones contacto',
-      },
+      { label: t.home, icon: '⌂', href: to('/'), keywords: 'home portada' },
+      { label: t.projects, icon: '▦', href: to('/proyectos/'), keywords: 'portafolio portfolio' },
+      { label: t.about, icon: '☺', href: to('/sobre-mi/'), keywords: t.aboutWords },
     ],
   },
   {
-    title: 'Proyectos',
+    title: t.projects,
     items: projects.map((p) => ({
       label: p.data.title,
       hint: p.data.tags.slice(0, 3).join(' · '),
       icon: p.data.icon,
-      href: `/proyectos/${p.id}/`,
+      href: to(`/proyectos/${p.id}/`),
       keywords: `${p.data.tags.join(' ')} ${p.data.description}`,
     })),
   },
   {
-    title: 'Aptitudes',
+    title: t.skills,
     // Cada aptitud enlaza a los proyectos que la usan; si no hay filtro, al listado completo
     items: site.skills.flatMap(({ group, items }) =>
       items.map((skill) => ({
         label: skill,
         hint: group,
         icon: '#',
-        href: tagHref(filters, skill) ?? '/proyectos/',
-        keywords: `${group} aptitud habilidad tecnología`,
+        href: tagHref(filters, skill, lang) ?? to('/proyectos/'),
+        keywords: `${group} ${t.skillWords}`,
       })),
     ),
   },
   {
-    title: 'Enlaces',
+    title: t.links,
     items: [
       ...site.social.map((s) => ({
         label: s.label,
-        hint: 'Perfil',
+        hint: t.profile,
         icon: '↗',
         href: s.href,
         external: true,
       })),
       {
-        label: 'Cambiar tema',
-        hint: 'Claro / oscuro',
+        label: t.theme,
+        hint: t.themeHint,
         icon: '◐',
         action: 'theme' as const,
         keywords: 'modo oscuro claro dark light',
+      },
+      {
+        label: t.language,
+        icon: '⇄',
+        href: localize(
+          lang === 'es' ? 'en' : 'es',
+          /^\/404/.test(Astro.url.pathname) ? '/' : stripLang(Astro.url.pathname),
+        ),
+        keywords: 'idioma language english inglés español spanish',
       },
     ],
   },
@@ -83,7 +136,8 @@ const groups: { title: string; items: Item[] }[] = [
   type="button"
   class="search-trigger"
   aria-keyshortcuts="Control+K /"
-  title="Buscar (Ctrl+K)"
+  title={`${t.search} (Ctrl+K)`}
+  data-search-label={t.search}
   aria-haspopup="dialog"
 >
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -91,14 +145,14 @@ const groups: { title: string; items: Item[] }[] = [
     <path d="m20 20-3.5-3.5" />
   </svg>
   <!-- El texto da el nombre accesible; en escritorio también se ve, junto al atajo -->
-  <span class="trigger-text">Buscar</span>
+  <span class="trigger-text">{t.search}</span>
   <span class="trigger-keys" aria-hidden="true">
     <kbd class="mod">Ctrl</kbd>
     <kbd>K</kbd>
   </span>
 </button>
 
-<dialog class="palette" aria-label="Buscar en el sitio">
+<dialog class="palette" aria-label={t.dialog}>
   <div class="field">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="11" cy="11" r="7" />
@@ -110,15 +164,15 @@ const groups: { title: string; items: Item[] }[] = [
       aria-expanded="true"
       aria-controls="palette-list"
       aria-autocomplete="list"
-      aria-label="Buscar páginas y proyectos"
-      placeholder="Buscar páginas y proyectos…"
+      aria-label={t.input}
+      placeholder={`${t.input}…`}
       autocomplete="off"
       spellcheck="false"
     />
     <kbd class="esc">Esc</kbd>
   </div>
 
-  <div class="results" id="palette-list" role="listbox" aria-label="Resultados">
+  <div class="results" id="palette-list" role="listbox" aria-label={t.results}>
     {groups.map((group, g) => (
       <div class="group" role="group" aria-labelledby={`palette-g${g}`}>
         <p class="group-title" id={`palette-g${g}`} role="presentation">
@@ -146,21 +200,21 @@ const groups: { title: string; items: Item[] }[] = [
       </div>
     ))}
     <p class="empty" hidden>
-      Sin resultados.
+      {t.empty}
     </p>
   </div>
 
   <div class="footer" aria-hidden="true">
     <span>
       <kbd>↑</kbd>
-      <kbd>↓</kbd> moverse
+      <kbd>↓</kbd> {t.move}
     </span>
     <span>
-      <kbd>Enter</kbd> abrir
+      <kbd>Enter</kbd> {t.open}
     </span>
     <span>
       <kbd class="mod">Ctrl</kbd>
-      <kbd>K</kbd> abrir o cerrar
+      <kbd>K</kbd> {t.toggle}
     </span>
   </div>
 </dialog>
@@ -178,7 +232,7 @@ const groups: { title: string; items: Item[] }[] = [
     document
       .querySelectorAll('.search-trigger .mod, .palette .mod')
       .forEach((k) => (k.textContent = '⌘'));
-    trigger.title = 'Buscar (⌘K)';
+    trigger.title = `${trigger.dataset.searchLabel} (⌘K)`;
     trigger.setAttribute('aria-keyshortcuts', 'Meta+K /');
   }
 

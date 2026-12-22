@@ -1,9 +1,21 @@
 ---
 // Botón para alternar entre modo claro y oscuro.
 // El tema inicial lo aplica el script inline del <head> en Base.astro (evita el parpadeo).
+import { getLang } from '../i18n';
+
+const t = {
+  es: { toggle: 'Cambiar tema', light: 'Cambiar a modo claro', dark: 'Cambiar a modo oscuro' },
+  en: { toggle: 'Toggle theme', light: 'Switch to light mode', dark: 'Switch to dark mode' },
+}[getLang(Astro.url.pathname)];
 ---
 
-<button type="button" class="theme-toggle" aria-label="Cambiar tema">
+<button
+  type="button"
+  class="theme-toggle"
+  aria-label={t.toggle}
+  data-to-light={t.light}
+  data-to-dark={t.dark}
+>
   <!-- Luna: se ve en modo claro (pasa a oscuro) -->
   <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
@@ -26,7 +38,7 @@
     const theme = current();
     button.setAttribute(
       'aria-label',
-      theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
+      theme === 'dark' ? button.dataset.toLight! : button.dataset.toDark!,
     );
     document
       .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')

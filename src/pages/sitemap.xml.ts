@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { langs, localize } from '../i18n';
 
 // Sitemap generado en el build con todas las páginas públicas
 export const GET: APIRoute = async ({ site }) => {
@@ -11,7 +12,8 @@ export const GET: APIRoute = async ({ site }) => {
     ...projects.map((p) => ({ path: `/proyectos/${p.id}/`, lastmod: p.data.date })),
   ];
 
-  const urls = pages
+  const urls = langs
+    .flatMap((lang) => pages.map((page) => ({ ...page, path: localize(lang, page.path) })))
     .map(({ path, lastmod }) => {
       const loc = new URL(path, site).href;
       const mod = lastmod ? `<lastmod>${lastmod.toISOString().slice(0, 10)}</lastmod>` : '';

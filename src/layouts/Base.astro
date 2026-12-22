@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import { getSite } from '../data/site';
+import { getLang, localize, stripLang, langs } from '../i18n';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import CommandPalette from '../components/CommandPalette.astro';
 
@@ -18,6 +19,36 @@ interface Props {
   /** Excluye la página de buscadores (p. ej. la 404) */
   noindex?: boolean;
 }
+
+const lang = getLang(Astro.url.pathname);
+const site = getSite(lang);
+const t = {
+  es: {
+    home: 'Inicio',
+    projects: 'Proyectos',
+    about: 'Sobre mí',
+    skip: 'Saltar al contenido',
+    nav: 'Principal',
+    noscript:
+      'La búsqueda (Ctrl K) y el cambio de tema necesitan JavaScript; el resto del sitio funciona sin él.',
+    top: 'Volver arriba',
+    other: 'Switch to English',
+    locale: 'es_CL',
+  },
+  en: {
+    home: 'Home',
+    projects: 'Projects',
+    about: 'About',
+    skip: 'Skip to content',
+    nav: 'Main',
+    noscript:
+      'Search (Ctrl K) and the theme switch need JavaScript; the rest of the site works without it.',
+    top: 'Back to top',
+    other: 'Cambiar a español',
+    locale: 'en_US',
+  },
+}[lang];
+const otherLang = lang === 'es' ? 'en' : 'es';
 
 const {
   title,
@@ -47,16 +78,16 @@ const personSchema = {
 };
 
 const nav = [
-  { href: '/', label: 'Inicio' },
-  { href: '/proyectos/', label: 'Proyectos' },
-  { href: '/sobre-mi/', label: 'Sobre mí' },
+  { href: '/', label: t.home },
+  { href: '/proyectos/', label: t.projects },
+  { href: '/sobre-mi/', label: t.about },
 ];
-const path = Astro.url.pathname;
+const path = stripLang(Astro.url.pathname);
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -71,9 +102,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {keywords && <meta name="keywords" content={keywords} />}
     <link rel="sitemap" href="/sitemap.xml" />
+    {!noindex &&
+      langs.map((l) => (
+        <link rel="alternate" hreflang={l} href={new URL(localize(l, path), Astro.site)} />
+      ))}
 
     <meta property="og:type" content={type} />
-    <meta property="og:locale" content="es_CL" />
+    <meta property="og:locale" content={t.locale} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -106,13 +141,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   </head>
   <body>
     <a class="skip-link" href="#contenido">
-      Saltar al contenido
+      {t.skip}
     </a>
     <header class="site-header">
       <span class="scroll-progress" aria-hidden="true" />
       <div class="container bar">
         <!-- El nombre accesible es siempre el nombre completo; en móvil se ve el monograma -->
-        <a href="/" class="logo">
+        <a href={localize(lang, '/')} class="logo">
           <span class="sr-only">{site.shortName}</span>
           <!-- Letra por letra para la ola al pasar el cursor -->
           <span class="logo-full" aria-hidden="true">
@@ -126,10 +161,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
             AP
           </span>
         </a>
-        <nav aria-label="Principal">
+        <nav aria-label={t.nav}>
           {nav.map((item) => (
             <a
-              href={item.href}
+              href={localize(lang, item.href)}
+              class:list={{ 'nav-home': item.href === '/' }}
               data-astro-prefetch
               aria-current={isActive(item.href) ? 'page' : undefined}
             >
@@ -139,15 +175,22 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           ))}
         </nav>
         <CommandPalette />
+        <a
+          class="lang-switch"
+          href={localize(otherLang, noindex ? '/' : path)}
+          hreflang={otherLang}
+          lang={otherLang}
+          aria-label={t.other}
+          title={t.other}
+        >
+          {otherLang.toUpperCase()}
+        </a>
         <ThemeToggle />
       </div>
     </header>
 
     <noscript>
-      <p class="noscript-note container">
-        La búsqueda (Ctrl K) y el cambio de tema necesitan JavaScript; el resto del sitio funciona
-        sin él.
-      </p>
+      <p class="noscript-note container">{t.noscript}</p>
     </noscript>
 
     <main id="contenido" class="container" tabindex="-1">
@@ -167,7 +210,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </div>
     </footer>
 
-    <button type="button" class="to-top" aria-label="Volver arriba">
+    <button type="button" class="to-top" aria-label={t.top}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 19V5m0 0l-6 6m6-6l6 6" />
       </svg>
@@ -336,6 +379,32 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     color: var(--text);
     font-weight: 600;
   }
+  /* Selector de idioma: mismo tamaño y estilo que los botones de la derecha */
+  .lang-switch {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .lang-switch::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lang-switch:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+  }
   /* Indicador de sección activa: se desliza entre enlaces al cambiar de página */
   .indicator {
     view-transition-name: nav-indicator;
@@ -349,7 +418,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   }
 
   /* Celulares: monograma en vez del nombre para que quepan menú y selector */
-  @media (max-width: 440px) {
+  @media (max-width: 560px) {
     .logo-full {
       position: absolute;
       width: 1px;
@@ -372,6 +441,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     .bar {
       gap: 0.25rem;
     }
+    /* El monograma ya lleva al inicio: así cabe el selector de idioma */
+    nav .nav-home {
+      display: none;
+    }
     nav {
       gap: 0;
     }
@@ -384,13 +457,17 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     }
   }
   @media (max-width: 350px) {
+    .bar {
+      gap: 0.125rem;
+      padding-inline: 0.5rem;
+    }
     nav a {
-      padding: 0 0.35rem;
+      padding: 0 0.25rem;
       font-size: 0.9rem;
     }
     .indicator {
-      left: 0.35rem;
-      right: 0.35rem;
+      left: 0.25rem;
+      right: 0.25rem;
     }
   }
 

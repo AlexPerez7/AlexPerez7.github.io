@@ -1,10 +1,55 @@
 ---
 import { Image } from 'astro:assets';
-import avatar from '../assets/avatar.jpg';
-import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
-import CopyEmail from '../components/CopyEmail.astro';
-import { experience, education, certifications, languages } from '../data/cv';
+import avatar from '../../assets/avatar.jpg';
+import Base from '../../layouts/Base.astro';
+import { getSite } from '../../data/site';
+import { getLang, langPaths } from '../../i18n';
+import CopyEmail from '../../components/CopyEmail.astro';
+import { getCv } from '../../data/cv';
+
+export const getStaticPaths = () => langPaths();
+
+const lang = getLang(Astro.url.pathname);
+const site = getSite(lang);
+const { experience, education, certifications, languages } = getCv(lang);
+const t = {
+  es: {
+    title: 'Sobre mí',
+    description: `${site.role} e ${site.title.toLowerCase()} en ${site.location}.`,
+    aside: 'Perfil y contacto',
+    photo: 'Foto de',
+    cv: 'Descargar CV',
+    intro: `Soy ${site.name}, ${site.title.toLowerCase()} con enfoque en ciberseguridad. Hoy trabajo como ${site.role.toLowerCase()} en ${site.company}`,
+    focus:
+      'Me especializo en proteger accesos privilegiados, mejorar la resiliencia de sistemas críticos y apoyar a las organizaciones en el cumplimiento de normativas de seguridad. He participado en proyectos de hardening, gestión de vulnerabilidades y auditorías, y me gusta documentar procesos y desarrollar automatizaciones que ahorran trabajo.',
+    side: 'Fuera del trabajo sigo programando: PWAs que uso a diario, herramientas internas y servidores MCP que conectan la IA con documentación real.',
+    experience: 'Experiencia',
+    education: 'Formación',
+    certifications: 'Certificaciones',
+    languages: 'Idiomas',
+    native: 'Español (nativo)',
+    hobbiesTitle: 'Fuera del código',
+    hobbies: ['⚽ Fútbol', '🚴 Ciclismo', '📖 Novelas de suspenso y fantasía', '🎮 Videojuegos'],
+  },
+  en: {
+    title: 'About me',
+    description: `${site.role} and ${site.title.toLowerCase()} based in ${site.location}.`,
+    aside: 'Profile and contact',
+    photo: 'Photo of',
+    cv: 'Download resume',
+    intro: `I'm ${site.name}, a ${site.title.toLowerCase()} focused on cybersecurity. I currently work as a ${site.role.toLowerCase()} at ${site.company}`,
+    focus:
+      'I specialize in protecting privileged access, improving the resilience of critical systems and helping organizations comply with security standards. I have taken part in hardening, vulnerability management and audit projects, and I enjoy documenting processes and building automations that save work.',
+    side: 'Outside work I keep coding: PWAs I use daily, internal tools and MCP servers that connect AI with real documentation.',
+    experience: 'Experience',
+    education: 'Education',
+    certifications: 'Certifications',
+    languages: 'Languages',
+    native: 'Spanish (native)',
+    hobbiesTitle: 'Beyond code',
+    hobbies: ['⚽ Football', '🚴 Cycling', '📖 Thriller and fantasy novels', '🎮 Video games'],
+  },
+}[lang];
 
 // Enlaces legibles para el CV impreso: github.com/AlexPerez7, linkedin.com/in/...
 // (Stack Overflow queda fuera: su URL es larga y aporta poco en papel)
@@ -16,21 +61,18 @@ const printLinks = site.social
   });
 ---
 
-<Base
-  title="Sobre mí"
-  description={`${site.role} e ${site.title.toLowerCase()} en ${site.location}.`}
->
+<Base title={t.title} description={t.description}>
   <div class="title-row enter">
-    <h1>Sobre mí</h1>
+    <h1>{t.title}</h1>
   </div>
   <div class="layout">
     <!-- Escritorio: tarjeta de perfil fija a la derecha. Móvil: bajo el título -->
-    <aside class="profile enter no-print" style="--i: 1" aria-label="Perfil y contacto">
+    <aside class="profile enter no-print" style="--i: 1" aria-label={t.aside}>
       <div class="who">
         <Image
           class="photo"
           src={avatar}
-          alt={`Foto de ${site.name}`}
+          alt={`${t.photo} ${site.name}`}
           widths={[72, 144, 240, 400]}
           sizes="(min-width: 900px) 120px, 72px"
           loading="eager"
@@ -47,7 +89,7 @@ const printLinks = site.social
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" />
           </svg>
-          Descargar CV
+          {t.cv}
         </button>
         <CopyEmail email={site.email} />
       </div>
@@ -74,22 +116,17 @@ const printLinks = site.social
         </p>
       </div>
       <p class="lead enter" style="--i: 1">
-        Soy {site.name}, {site.title.toLowerCase()} con enfoque en ciberseguridad. Hoy trabajo como{' '}
-        {site.role.toLowerCase()} en {site.company}
+        {t.intro}
       </p>
       <p class="enter" style="--i: 2">
-        Me especializo en proteger accesos privilegiados, mejorar la resiliencia de sistemas
-        críticos y apoyar a las organizaciones en el cumplimiento de normativas de seguridad. He
-        participado en proyectos de hardening, gestión de vulnerabilidades y auditorías, y me gusta
-        documentar procesos y desarrollar automatizaciones que ahorran trabajo.
+        {t.focus}
       </p>
       <p class="enter" style="--i: 3">
-        Fuera del trabajo sigo programando: PWAs que uso a diario, herramientas internas y
-        servidores MCP que conectan la IA con documentación real.
+        {t.side}
       </p>
 
       <section>
-        <h2 class="reveal">Experiencia</h2>
+        <h2 class="reveal">{t.experience}</h2>
         <ol class="timeline">
           {experience.map((job) => (
             <li class="reveal">
@@ -113,7 +150,7 @@ const printLinks = site.social
       </section>
 
       <section>
-        <h2 class="reveal">Formación</h2>
+        <h2 class="reveal">{t.education}</h2>
         <ul class="plain">
           {education.map((ed) => (
             <li class="reveal">
@@ -135,7 +172,7 @@ const printLinks = site.social
       </section>
 
       <section class="reveal">
-        <h2>Certificaciones</h2>
+        <h2>{t.certifications}</h2>
         <ul class="certs">
           {certifications.map((c) => (
             <li>{c}</li>
@@ -144,20 +181,19 @@ const printLinks = site.social
       </section>
 
       <section class="reveal">
-        <h2>Idiomas</h2>
+        <h2>{t.languages}</h2>
         <p>
-          Español (nativo)
+          {t.native}
           {languages.map((l) => `, ${l.name.toLowerCase()} (${l.level.toLowerCase()})`)}.
         </p>
       </section>
 
       <section class="reveal no-print">
-        <h2>Fuera del código</h2>
+        <h2>{t.hobbiesTitle}</h2>
         <ul class="hobbies">
-          <li>⚽ Fútbol</li>
-          <li>🚴 Ciclismo</li>
-          <li>📖 Novelas de suspenso y fantasía</li>
-          <li>🎮 Videojuegos</li>
+          {t.hobbies.map((hobby) => (
+            <li>{hobby}</li>
+          ))}
         </ul>
       </section>
     </article>

@@ -1,9 +1,10 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { Project } from '../lib/projects';
+import { getLang, localize } from '../i18n';
 import ProjectCover from './ProjectCover.astro';
 
 interface Props {
-  project: CollectionEntry<'proyectos'>;
+  project: Project;
   index?: number;
   /** Nivel del título según la página: h2 si la lista va directo bajo el h1 */
   headingLevel?: 2 | 3;
@@ -12,10 +13,12 @@ interface Props {
 const { project, index = 0, headingLevel = 3 } = Astro.props;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const { title, description, tags, demo } = project.data;
+const lang = getLang(Astro.url.pathname);
+const available = lang === 'en' ? 'available' : 'disponible';
 ---
 
 <a
-  href={`/proyectos/${project.id}/`}
+  href={localize(lang, `/proyectos/${project.id}/`)}
   class="card reveal"
   data-tags={tags.join('|')}
   style={`--i: ${index % 3}; view-transition-name: card-${project.id}`}
@@ -23,7 +26,7 @@ const { title, description, tags, demo } = project.data;
   <ProjectCover project={project} />
   {demo && (
     <span class="demo-badge">
-      Demo<span class="sr-only"> disponible</span>
+      Demo<span class="sr-only"> {available}</span>
     </span>
   )}
   <div class="body">

@@ -11,6 +11,7 @@ GitHub Pages.
 
 ## Características
 
+- **Dos idiomas:** español en la raíz e inglés bajo `/en/`, con selector en la cabecera y enlaces `hreflang`.
 - **Proyectos** como colección de contenido en Markdown, con filtros por tecnología, portadas
   (generadas o con capturas reales) y navegación anterior/siguiente.
 - **Búsqueda** en una paleta de comandos (`Ctrl+K` / `⌘K` o `/`) que ignora mayúsculas y tildes.
@@ -58,7 +59,7 @@ src/
   data/           site.ts (datos personales) y cv.ts (experiencia y formación)
   layouts/        Base.astro: <head>, cabecera, pie y scripts comunes
   lib/            utilidades (etiquetas de los filtros)
-  pages/          rutas: /, /proyectos, /proyectos/[id], /sobre-mi, 404 e imágenes OG
+  pages/          rutas: [...lang]/ (inicio, proyectos, sobre mí e imágenes OG), 404 y sitemap
   styles/         global.css
 public/           lo que se sirve tal cual (favicon, avatar, og.png, robots.txt)
 ```
@@ -98,6 +99,13 @@ Contenido en Markdown para la página del proyecto.
 El listado, los filtros, la búsqueda y la imagen Open Graph se generan solos a partir del archivo.
 El resto de páginas enlazan a los proyectos automáticamente; si borras uno, revisa que no quede
 ningún enlace suelto apuntándolo (por ejemplo, desde `src/data/cv.ts`).
+
+## Versión en inglés
+
+Las páginas viven en `src/pages/[...lang]/` y sirven para los dos idiomas: cada componente guarda sus
+textos como `{ es, en }`. Los datos en inglés están en `src/data/site.ts` y `src/data/cv.ts`, y cada
+proyecto necesita su traducción en `src/content/proyectos-en/<id>.md` (solo `title`, `description` y
+el texto). Si falta, la compilación falla.
 
 ## Despliegue
 

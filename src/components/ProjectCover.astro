@@ -2,10 +2,10 @@
 // Portada de un proyecto: imagen real si existe (`cover`), si no una portada
 // generada con el color e ícono del proyecto.
 import { Image } from 'astro:assets';
-import type { CollectionEntry } from 'astro:content';
+import type { Project } from '../lib/projects';
 
 interface Props {
-  project: CollectionEntry<'proyectos'>;
+  project: Project;
   variant?: 'card' | 'banner';
 }
 
