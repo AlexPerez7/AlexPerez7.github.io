@@ -1,0 +1,220 @@
+---
+// Terminal interactiva opcional. Se abre desde el pie, la paleta de búsqueda o la tecla ` (acento
+// grave). Los datos se arman al compilar; los comandos se ejecutan en el navegador
+// (src/scripts/terminal.ts).
+import { getCv } from '../data/cv';
+import { getSite } from '../data/site';
+import { getLang, localize, stripLang } from '../i18n';
+import { getProjects } from '../lib/projects';
+
+const lang = getLang(Astro.url.pathname);
+const site = getSite(lang);
+const t = {
+  es: {
+    title: 'Terminal',
+    close: 'Cerrar',
+    input: 'Comando',
+    welcome: 'Escribe help para ver los comandos. Tab autocompleta y Esc cierra.',
+    help: [
+      ['whoami', 'quién soy'],
+      ['ls [proyectos]', 'lista las secciones o los proyectos'],
+      ['cat <proyecto>', 'detalles de un proyecto'],
+      ['open <destino>', 'abre un proyecto, una sección o un perfil'],
+      ['skills', 'aptitudes'],
+      ['cv', 'descarga mi CV en PDF'],
+      ['contact', 'cómo escribirme'],
+      ['theme', 'cambia entre modo claro y oscuro'],
+      ['lang', 'switch to English'],
+      ['history', 'comandos anteriores'],
+      ['clear', 'limpia la pantalla'],
+      ['exit', 'cierra la terminal'],
+    ],
+    notFound: 'comando no encontrado. Prueba con help.',
+    noTarget: 'no existe. Prueba con ls o ls proyectos.',
+    usage: 'uso:',
+    catUsage: 'cat <proyecto>',
+    openUsage: 'open <destino>',
+    user: 'visitante',
+    downloading: 'Descargando CV…',
+    themeDone: 'Tema cambiado.',
+    sudo: 'Permiso denegado. Este incidente quedará registrado… o no: aquí no hay rastreadores.',
+  },
+  en: {
+    title: 'Terminal',
+    close: 'Close',
+    input: 'Command',
+    welcome: 'Type help to see the commands. Tab completes and Esc closes.',
+    help: [
+      ['whoami', 'who I am'],
+      ['ls [projects]', 'list sections or projects'],
+      ['cat <project>', 'project details'],
+      ['open <target>', 'open a project, a section or a profile'],
+      ['skills', 'skills'],
+      ['cv', 'download my resume as PDF'],
+      ['contact', 'how to reach me'],
+      ['theme', 'switch between light and dark mode'],
+      ['lang', 'cambiar a español'],
+      ['history', 'previous commands'],
+      ['clear', 'clear the screen'],
+      ['exit', 'close the terminal'],
+    ],
+    notFound: 'command not found. Try help.',
+    noTarget: 'not found. Try ls or ls projects.',
+    usage: 'usage:',
+    catUsage: 'cat <project>',
+    openUsage: 'open <target>',
+    user: 'visitor',
+    downloading: 'Downloading resume…',
+    themeDone: 'Theme switched.',
+    sudo: 'Permission denied. This incident will be reported… or not: there are no trackers here.',
+  },
+}[lang];
+
+const projects = await getProjects(lang);
+const path = Astro.url.pathname;
+const data = {
+  ...t,
+  whoami: [`${site.name} · ${site.role}`, `${site.title} · ${site.location}`, getCv(lang).summary],
+  email: site.email,
+  cv: `/cv/CV_Alex_Perez_Argomedo${lang === 'en' ? '_EN' : ''}.pdf`,
+  otherLang: localize(lang === 'es' ? 'en' : 'es', /^\/404/.test(path) ? '/' : stripLang(path)),
+  skills: site.skills.map(({ group, items }) => `${group}: ${items.join(', ')}`),
+  sections: {
+    [lang === 'es' ? 'inicio' : 'home']: localize(lang, '/'),
+    [lang === 'es' ? 'proyectos' : 'projects']: localize(lang, '/proyectos/'),
+    [lang === 'es' ? 'sobre-mi' : 'about']: localize(lang, '/sobre-mi/'),
+  },
+  links: Object.fromEntries(site.social.map((s) => [s.label.toLowerCase(), s.href])),
+  projects: projects.map((p) => ({
+    id: p.id,
+    title: p.data.title,
+    description: p.data.description,
+    tags: p.data.tags.join(', '),
+    url: localize(lang, `/proyectos/${p.id}/`),
+    repo: p.data.repo,
+    demo: p.data.demo,
+  })),
+};
+---
+
+<dialog class="terminal" aria-label={t.title} data-terminal={JSON.stringify(data)}>
+  <div class="bar">
+    <span class="name">{t.user}@alexperez: ~</span>
+    <button type="button" class="close" aria-label={t.close}>
+      ✕
+    </button>
+  </div>
+  <div class="screen">
+    <div class="output" role="log" aria-live="polite"></div>
+    <form class="line">
+      <span class="prompt" aria-hidden="true">
+        ~$
+      </span>
+      <input
+        type="text"
+        aria-label={t.input}
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+        enterkeyhint="send"
+      />
+    </form>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/terminal';
+</script>
+
+<style>
+  .terminal {
+    width: min(680px, calc(100vw - 1.5rem));
+    height: min(440px, calc(100dvh - 3rem));
+    margin: 10vh auto auto;
+    padding: 0;
+    border: 1px solid #292524;
+    border-radius: var(--radius);
+    /* Siempre oscura, en ambos temas: es una terminal */
+    background: #0c0a09;
+    color: #f5f5f4;
+    color-scheme: dark;
+    box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.55);
+    overflow: hidden;
+    flex-direction: column;
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.875rem;
+  }
+  .terminal[open] {
+    display: flex;
+  }
+  .terminal::backdrop {
+    background: rgb(12 10 9 / 0.55);
+  }
+  :global(html:has(.terminal[open])) {
+    overflow: hidden;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 1rem;
+    border-bottom: 1px solid #292524;
+    background: #1c1917;
+    color: #a8a29e;
+    font-size: 0.8rem;
+  }
+  .close {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .screen {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem 1rem;
+  }
+  /* Las líneas se crean desde el script: sus estilos no pueden quedar acotados al componente */
+  .output :global(p) {
+    margin: 0 0 0.15rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .output :global(.cmd) {
+    margin-top: 0.6rem;
+    color: #818cf8;
+  }
+  .output :global(.dim) {
+    color: #a8a29e;
+  }
+  .output :global(.error) {
+    color: #fca5a5;
+  }
+  .output :global(a) {
+    color: #a5b4fc;
+  }
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .prompt {
+    color: #818cf8;
+    font-weight: 700;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem; /* 16px: evita el zoom al enfocar en iOS */
+    outline: none;
+  }
+</style>

@@ -111,6 +111,7 @@ Ideas inspiradas en las herramientas de getcyber.me, orientadas a PAM e identida
 | 2026-12-22 | Versión en inglés bajo `/en/` (páginas, proyectos, CV imprimible, imágenes sociales, sitemap y `hreflang`) y arreglo del índice de secciones, que no marcaba la sección activa (`rootMargin` en `rem`) | `661f34c` |
 | 2026-12-22 | Contenido actualizado según el CV, PDF descargable en español e inglés (`npm run cv`, sin teléfono) y retirada de Stack Overflow | `ca53262` |
 | 2026-12-22 | Aptitudes resumidas en la portada (completas en «Sobre mí»), CSP, `security.txt`, íconos con monograma, manifiesto, `x-default` e imagen social en inglés | ver historial |
+| 2026-12-22 | Terminal interactiva (pie, búsqueda o tecla `` ` ``), en español e inglés, con autocompletado e historial | ver historial |
 
 ## Descartadas
 

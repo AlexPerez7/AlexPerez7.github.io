@@ -13,7 +13,7 @@ hacer una, se mueve a «Próximas» en `plan.md`.
 - **Origen:** dónde se vio. «Propia» es una idea mía a partir de la revisión del sitio.
 
 Hecho el 2026-12-22 y quitado de la lista: A1 (aptitudes resumidas en la portada), B2 (política de
-contenido), B3 (`security.txt`) y los ajustes de íconos, idiomas, `rel="me"` e imagen social.
+contenido), C1 (terminal interactiva), B3 (`security.txt`) y los ajustes de íconos, idiomas, `rel="me"` e imagen social.
 
 ## Por dónde empezar
 
@@ -132,14 +132,6 @@ GitHub fijadas por hash. Después, mencionarlo en B6.
 
 ## C. Funcionalidades
 
-### C1. Terminal interactiva
-
-El sitio ya usa `~$` como motivo visual. Una terminal opcional con `help`, `whoami`, `ls proyectos`,
-`cat cv`, `theme` y autocompletado sería la función más recordable y encaja con seguridad. Debe ser un
-extra, abierta desde la paleta de búsqueda, no la forma principal de navegar.
-
-- Impacto medio, esfuerzo medio, `[autónoma]`. Origen: [satnaing/terminal-portfolio][term] (830 ★).
-
 ### C2. Actividad de GitHub generada al compilar
 
 Lenguajes, última actualización de cada proyecto y calendario de contribuciones, dibujados en SVG sin
@@ -237,9 +229,9 @@ Un mensaje en la consola del navegador para quien la abra, y algún comando ocul
 
 ### D6. Página 404 con interacción
 
-Ya simula una terminal: podría aceptar comandos reutilizando C1.
+Ya simula una terminal: podría aceptar comandos reutilizando la terminal.
 
-- Impacto bajo, esfuerzo bajo después de C1, `[autónoma]`. Origen: propia.
+- Impacto bajo, esfuerzo bajo (la terminal ya existe), `[autónoma]`. Origen: propia.
 
 ## E. Técnica, SEO y repositorios
 
