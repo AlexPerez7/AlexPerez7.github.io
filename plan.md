@@ -27,9 +27,6 @@ actualiza al terminarla, igual que `CLAUDE.md`.
 
 ## Próximas
 
-- [ ] Actualizar dependencias para cerrar las 11 vulnerabilidades que reporta `npm audit`
-  (8 moderadas, 2 altas, 1 crítica). Sin `npm audit fix --force`; `satori` requiere un salto de
-  versión y hay que revisar las imágenes Open Graph. `[autónoma]`
 - [ ] Formulario de contacto (Formspree u otro servicio sin backend). `[necesita a Alex]`
   Falta crear la cuenta y pasar el ID del formulario.
 - [ ] Sección de notas técnicas sobre PAM / CyberArk, con su propia colección de contenido,
@@ -52,6 +49,9 @@ actualiza al terminarla, igual que `CLAUDE.md`.
   Visto en getcyber.me. `[necesita a Alex]`
 - Revisar si conviene sacar el repositorio de OneDrive: `node_modules` se sincroniza y puede
   volver lento el trabajo. `[necesita a Alex]`
+
+- Quedan 4 avisos moderados de `npm audit` (cadena `css-what` → `svgo` → `astro`). La única
+  corrección que ofrece `npm` es volver a Astro 5; esperar a que Astro actualice. `[autónoma]`
 
 ### Proyectos posibles de ciberseguridad
 
@@ -104,6 +104,7 @@ Ideas inspiradas en las herramientas de getcyber.me, orientadas a PAM e identida
 | 2026-10-17 | Retirados los proyectos AutoPedia, Registro de horas en Odoo, AlexBeats y Pandas-AI (quedan 5) | `270b12f` |
 | 2026-10-17 | Agregado NexScreen (segundo monitor para Windows desde una tablet Android) como destacado; Gastify deja de serlo | `2830d76` |
 | 2026-10-17 | README reescrito: título y descripción, badge de despliegue, stack, estructura de `src/`, tabla de edición y despliegue; se corrigió la nota de accesibilidad (excepción del hero) | `3eaa431` |
+| 2026-12-22 | Dependencias actualizadas (Astro 7.5, Vite 8.4, satori 0.67): `npm audit` baja de 11 a 4 avisos moderados | `0d62bc2` |
 
 ## Descartadas
 
