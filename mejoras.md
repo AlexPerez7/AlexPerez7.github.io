@@ -156,8 +156,8 @@ Un enlace a Cal.com o similar junto al correo, sin incrustar nada para no sumar 
 ### C5. Analítica sin cookies
 
 GoatCounter tiene versión alojada gratuita para uso razonable, no usa cookies y su script pesa unos
-3,5 KB. Serviría para saber si se descarga el CV y qué proyectos se leen. Si se activa la CSP, hay que
-permitir su dominio.
+3,5 KB. Serviría para saber si se descarga el CV y qué proyectos se leen. La CSP del sitio
+obliga a permitir su dominio en `astro.config.mjs`.
 
 - Impacto medio, esfuerzo bajo, `[necesita a Alex]`. Origen: [GoatCounter][goat].
 

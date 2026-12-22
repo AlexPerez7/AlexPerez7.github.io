@@ -27,6 +27,9 @@ GitHub Pages.
   escrito directo en un componente quedaría bloqueado.
 - **Rendimiento:** imágenes optimizadas en el build y sin JavaScript de framework.
 
+`public/alttp-recomp/` y `public/rclone/` son páginas sueltas (una redirección y las páginas legales
+de una app personal) que no forman parte del portafolio; no las borres.
+
 Las animaciones respetan `prefers-reduced-motion`, con una excepción deliberada: el tecleo del
 nombre y la rotación de roles del hero se muestran siempre (ver `plan.md`).
 
@@ -58,14 +61,19 @@ npm run format:check # verifica el formato (lo usa el CI)
 ```
 src/
   components/     componentes reutilizables (tarjetas, paleta de búsqueda, tema, …)
+  assets/         foto y capturas de portada (se optimizan en el build)
   content/
     proyectos/    un .md por proyecto
+    proyectos-en/ su traducción al inglés
   data/           site.ts (datos personales) y cv.ts (experiencia y formación)
   layouts/        Base.astro: <head>, cabecera, pie y scripts comunes
-  lib/            utilidades (etiquetas de los filtros)
-  pages/          rutas: [...lang]/ (inicio, proyectos, sobre mí e imágenes OG), 404 y sitemap
+  lib/            utilidades (proyectos por idioma y etiquetas de los filtros)
+  pages/          [...lang]/ (inicio, proyectos, sobre mí e imágenes OG), 404, sitemap y security.txt
+  scripts/        scripts inline que se incrustan en la página (inline/)
   styles/         global.css
-public/           lo que se sirve tal cual (favicon, avatar, og.png, robots.txt)
+  i18n.ts         idiomas y rutas
+scripts/          cv-pdf.mjs: genera el CV en PDF
+public/           lo que se sirve tal cual (íconos, manifiesto, CV en PDF, imágenes sociales, robots.txt)
 ```
 
 ## Dónde editar
@@ -77,7 +85,10 @@ public/           lo que se sirve tal cual (favicon, avatar, og.png, robots.txt)
 | Proyectos                               | `src/content/proyectos/*.md` |
 | Capturas de portada                     | `src/assets/covers/`         |
 | Esquema de los proyectos                | `src/content.config.ts`      |
-| Ideas y mejoras pendientes              | `plan.md`                    |
+| Aptitudes que se ven en la portada      | `top` en `src/data/site.ts`  |
+| Scripts inline (tema y hero)            | `src/scripts/inline/`        |
+| Reglas, pendientes e historial          | `plan.md`                    |
+| Banco de ideas                          | `mejoras.md`                 |
 
 ### Agregar un proyecto
 
@@ -100,7 +111,7 @@ cover: ../../assets/covers/mi-proyecto.png  # opcional: captura real
 Contenido en Markdown para la página del proyecto.
 ```
 
-El listado, los filtros, la búsqueda y la imagen Open Graph se generan solos a partir del archivo.
+Agrega también su traducción (ver [Versión en inglés](#versión-en-inglés)). El listado, los filtros, la búsqueda y la imagen Open Graph se generan solos a partir del archivo.
 El resto de páginas enlazan a los proyectos automáticamente; si borras uno, revisa que no quede
 ningún enlace suelto apuntándolo (por ejemplo, desde `src/data/cv.ts`).
 
@@ -110,6 +121,8 @@ Las páginas viven en `src/pages/[...lang]/` y sirven para los dos idiomas: cada
 textos como `{ es, en }`. Los datos en inglés están en `src/data/site.ts` y `src/data/cv.ts`, y cada
 proyecto necesita su traducción en `src/content/proyectos-en/<id>.md` (solo `title`, `description` y
 el texto). Si falta, la compilación falla.
+
+Si cambias `src/data/`, ejecuta `npm run cv` para regenerar los PDF.
 
 ## Despliegue
 
