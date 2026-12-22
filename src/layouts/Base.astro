@@ -109,10 +109,19 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       Saltar al contenido
     </a>
     <header class="site-header">
+      <span class="scroll-progress" aria-hidden="true" />
       <div class="container bar">
         <!-- El nombre accesible es siempre el nombre completo; en móvil se ve el monograma -->
         <a href="/" class="logo">
-          <span class="logo-full">{site.shortName}</span>
+          <span class="sr-only">{site.shortName}</span>
+          <!-- Letra por letra para la ola al pasar el cursor -->
+          <span class="logo-full" aria-hidden="true">
+            {[...site.shortName].map((c, i) => (
+              <span class="char" style={`--i: ${i}`}>
+                {c === ' ' ? '\u00a0' : c}
+              </span>
+            ))}
+          </span>
           <span class="logo-short" aria-hidden="true">
             AP
           </span>
@@ -177,6 +186,15 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         { rootMargin: '0px 0px -10% 0px' },
       );
       document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Foco de luz que sigue al cursor dentro de las tarjetas de proyecto.
+      for (const card of document.querySelectorAll<HTMLElement>('.card')) {
+        card.addEventListener('pointermove', (e) => {
+          const box = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - box.left}px`);
+          card.style.setProperty('--my', `${e.clientY - box.top}px`);
+        });
+      }
 
       // Botón "volver arriba": aparece tras bajar una pantalla.
       const toTop = document.querySelector('.to-top');
@@ -251,6 +269,47 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   }
   .logo-short {
     display: none;
+  }
+  .logo-full {
+    display: inline-block;
+  }
+  .char {
+    display: inline-block;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .logo:hover .char {
+      animation: wave 500ms var(--ease-out) calc(var(--i) * 30ms);
+    }
+  }
+  @keyframes wave {
+    40% {
+      translate: 0 -4px;
+      color: var(--accent);
+    }
+  }
+  /* Avance de lectura bajo el header, sin JS (solo en navegadores con scroll timelines) */
+  .scroll-progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      display: block;
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), #ec4899);
+      transform-origin: left;
+      /* Sin scroll posible el timeline queda inactivo: la barra no debe verse llena */
+      transform: scaleX(0);
+      animation-name: progress;
+      animation-timing-function: linear;
+      animation-timeline: scroll(root);
+    }
+  }
+  @keyframes progress {
+    to {
+      transform: scaleX(1);
+    }
   }
   nav {
     display: flex;

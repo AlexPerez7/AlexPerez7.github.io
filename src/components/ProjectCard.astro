@@ -95,6 +95,25 @@ const { title, description, tags, demo } = project.data;
       transform: translateY(-2px) scale(1.02);
     }
   }
+  /* Foco de luz que sigue al cursor (posición en --mx/--my, ver Base.astro) */
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      220px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover::after {
+      opacity: 1;
+    }
+  }
   /* Pastilla sobre la portada: el proyecto se puede probar */
   .demo-badge {
     position: absolute;
