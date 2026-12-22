@@ -24,7 +24,6 @@ export const site = {
   social: [
     { label: 'GitHub', href: 'https://github.com/AlexPerez7' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alexperezargomedo/' },
-    { label: 'Stack Overflow', href: 'https://stackoverflow.com/users/16018274/alex-p%c3%a9rez' },
   ],
   skills: [
     {

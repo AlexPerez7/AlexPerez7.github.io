@@ -52,13 +52,10 @@ const t = {
 }[lang];
 
 // Enlaces legibles para el CV impreso: github.com/AlexPerez7, linkedin.com/in/...
-// (Stack Overflow queda fuera: su URL es larga y aporta poco en papel)
-const printLinks = site.social
-  .filter((s) => s.label !== 'Stack Overflow')
-  .map(({ href }) => {
-    const url = new URL(href);
-    return url.host.replace(/^www\./, '') + decodeURIComponent(url.pathname).replace(/\/$/, '');
-  });
+const printLinks = site.social.map(({ href }) => {
+  const url = new URL(href);
+  return url.host.replace(/^www\./, '') + decodeURIComponent(url.pathname).replace(/\/$/, '');
+});
 ---
 
 <Base title={t.title} description={t.description}>
