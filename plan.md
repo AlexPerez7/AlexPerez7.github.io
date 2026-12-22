@@ -27,6 +27,8 @@ actualiza al terminarla, igual que `CLAUDE.md`.
 
 ## Próximas
 
+- [ ] Revisar las traducciones al inglés (`src/content/proyectos-en/`, `src/data/site.ts`,
+  `src/data/cv.ts` y los textos de cada página). `[necesita a Alex]`
 - [ ] Formulario de contacto (Formspree u otro servicio sin backend). `[necesita a Alex]`
   Falta crear la cuenta y pasar el ID del formulario.
 - [ ] Sección de notas técnicas sobre PAM / CyberArk, con su propia colección de contenido,
@@ -38,8 +40,6 @@ actualiza al terminarla, igual que `CLAUDE.md`.
 
 ## Ideas
 
-- Versión en inglés del sitio (i18n de Astro) para postular a empresas de fuera. `[autónoma]`
-  Requiere revisar las traducciones contigo.
 - Línea de tiempo visual de certificaciones con fechas y enlaces de verificación (Credly u
   otros). `[necesita a Alex]`
 - Estadísticas de GitHub (repos, lenguajes) generadas en el build. `[autónoma]`
@@ -106,6 +106,7 @@ Ideas inspiradas en las herramientas de getcyber.me, orientadas a PAM e identida
 | 2026-10-17 | README reescrito: título y descripción, badge de despliegue, stack, estructura de `src/`, tabla de edición y despliegue; se corrigió la nota de accesibilidad (excepción del hero) | `3eaa431` |
 | 2026-12-22 | Dependencias actualizadas (Astro 7.5, Vite 8.4, satori 0.67): `npm audit` baja de 11 a 4 avisos moderados | `0d62bc2` |
 | 2026-12-22 | Animaciones inspiradas en amitchauhan.me (sin librerías): foco de luz en las tarjetas, avance de lectura, ola del logo, resplandor del hero en movimiento, línea de tiempo que se dibuja y aptitudes en cascada | `c3fbbd6` |
+| 2026-12-22 | Versión en inglés bajo `/en/` (páginas, proyectos, CV imprimible, imágenes sociales, sitemap y `hreflang`) y arreglo del índice de secciones, que no marcaba la sección activa (`rootMargin` en `rem`) | `661f34c` |
 
 ## Descartadas
 
