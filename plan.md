@@ -105,6 +105,7 @@ Ideas inspiradas en las herramientas de getcyber.me, orientadas a PAM e identida
 | 2026-10-17 | Agregado NexScreen (segundo monitor para Windows desde una tablet Android) como destacado; Gastify deja de serlo | `2830d76` |
 | 2026-10-17 | README reescrito: título y descripción, badge de despliegue, stack, estructura de `src/`, tabla de edición y despliegue; se corrigió la nota de accesibilidad (excepción del hero) | `3eaa431` |
 | 2026-12-22 | Dependencias actualizadas (Astro 7.5, Vite 8.4, satori 0.67): `npm audit` baja de 11 a 4 avisos moderados | `0d62bc2` |
+| 2026-12-22 | Animaciones inspiradas en amitchauhan.me (sin librerías): foco de luz en las tarjetas, avance de lectura, ola del logo, resplandor del hero en movimiento, línea de tiempo que se dibuja y aptitudes en cascada | `c3fbbd6` |
 
 ## Descartadas
 
