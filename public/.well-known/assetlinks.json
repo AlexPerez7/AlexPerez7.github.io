@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.alexperez7.listiapp",
+      "sha256_cert_fingerprints": [
+        "97:6B:90:8D:CD:12:67:28:83:A1:3F:9D:77:E3:E0:1B:33:39:65:24:69:23:09:31:DF:C7:F4:F0:0F:4B:64:FA"
+      ]
+    }
+  }
+]
